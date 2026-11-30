@@ -5,7 +5,7 @@
     
     <link rel="stylesheet" href="../../public/CSS/styles.css">
 
-    <?php require_once '../miscellaneous/navigation-bar.php'; ?>
+    <?php require_once __DIR__ . '/../miscellaneous/navigation-bar.php'; ?>
   </head>
   <body>
       <style>
@@ -186,6 +186,30 @@
         #signupPrompt a:hover {
             text-decoration: underline;
         }
+
+        .remember-group
+        {
+            margin-top: 10px;
+            margin-bottom: 25px;
+        }
+
+        .remember-label
+        {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #D58936;
+            cursor: pointer;
+        }
+
+        #remember_me
+        {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
       </style>
       
       <div class="scroll-container">
@@ -194,10 +218,13 @@
                 <h1>Welcome to Cartridge Kings!</h1>
 
                 <div class="sunken-box">
-                    <form action="login.php" method="POST">
+                    <form action="index.php" method="POST">
+                        <input type="hidden" name="controller" value="Auth">
+                        <input type="hidden" name="cmd" value="login-attempt">
+
                         <div class="input-group">
-                            <label for="email">Email Address</label>
-                            <input type="email" id="email" name="email" placeholder="enter your email" required>
+                            <label for="id">Email Address or Username</label>
+                            <input type="text" id="id" name="id" placeholder="enter your username or email" required>
                         </div>
 
                         <div class="input-group">
@@ -205,8 +232,17 @@
                             <input type="password" id="password" name="password" placeholder="enter your password" required>
                         </div>
 
+                        <div class="input-group remember-group">
+                            <label class="remember-label" for="remember_me">
+                                <input type="checkbox" id="remember_me" name="remember_me" value="1">
+                                <span>Remember me</span>
+                            </label>
+                        </div>
+                        
+                        <?php if (!empty($error)) {echo "<p>" . htmlspecialchars($error) . "</p>"; } ?>
+
                         <button type="submit" class="login-button">Log In</button>
-                        <h2 id="signupPrompt">Don't have an account? <a href="signup.php">Sign up</a></h2>
+                        <h2 id="signupPrompt">Don't have an account? <a href="index.php?controller=Auth&cmd=SignUp">Sign up</a></h2>
                     </form>
                 </div>
             </div>

@@ -1,3 +1,47 @@
 <?php
-require __DIR__ . '/../views/product-system/order.php';
+    session_start();
+
+    require_once __DIR__ . '/../models/users_db.php';
+    require_once __DIR__ . '/../models/usermodel.php';
+
+    if (empty($_SESSION["user_id"]) &&!empty($_COOKIE["remember_me"]))
+    {
+        $rememberUser = findUserByRememberToken($conn, $_COOKIE["remember_me"]);
+
+        if ($rememberUser)
+        {
+            session_regenerate_id(true);
+            $_SESSION["user_id"] = $rememberUser["user_id"];
+            $_SESSION["username"] = $rememberUser["username"];
+            saveRememberToken($conn, $rememberUser["user_id"]);
+        }
+        else
+        {
+            setcookie("remember_me", "", time() - 3600, "/");
+        }
+    }
+
+    $controller = $_REQUEST["controller"] ?? "Auth";
+
+    switch ($controller)
+    {
+        case "Auth":
+            include "../controllers/auth-controller.php";
+            break;
+        case "Product":
+            include "../controllers/product-controller.php";
+            break;
+        case "Cart":
+            include "../controllers/cart-controller.php";
+            break;
+        case "User":
+            include "../controllers/user-controller.php";
+            break;
+        case "Admin":
+            include "../controllers/admin-controller.php";
+            break;
+        default:
+            echo "<p>Unknown controller</p>"; //change this to an error page
+            break;
+    }
 ?>

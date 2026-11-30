@@ -399,7 +399,7 @@
                     </div>
                     <div class="details-line">
                         <span class="details-label">Payment Method</span>
-                        <span class="details-value">Card (•••• 3456)</span>
+                        <span class="details-value">Card (&bull;&bull;&bull;&bull; 3456)</span>
                     </div>
                     <div class="details-line">
                         <span class="details-label">Total</span>

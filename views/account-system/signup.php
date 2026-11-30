@@ -5,7 +5,7 @@
     
     <link rel="stylesheet" href="../../public/CSS/styles.css">
 
-    <?php require_once '../miscellaneous/navigation-bar.php'; ?>
+    <?php require_once __DIR__ . '/../miscellaneous/navigation-bar.php'; ?>
   </head>
   <body>
     <style>
@@ -194,16 +194,13 @@
                 <h1>Welcome to Cartridge Kings!</h1>
 
                 <div class="sunken-box">
-                    <form action="signup.php" method="POST">
-                        
-                        <div class="input-group">
-                            <label for="firstname">First Name</label>
-                            <input type="text" id="firstname" name="firstname" placeholder="enter your first name" required>
-                        </div>
+                    <form action="index.php" method="POST">
+                         <input type="hidden" name="controller" value="Auth">
+                        <input type="hidden" name="cmd" value="signup-attempt">   
 
                         <div class="input-group">
-                            <label for="lastname">Last Name</label>
-                            <input type="text" id="lastname" name="lastname" placeholder="enter your last name" required>
+                            <label for="username">Username</label>
+                            <input type="text" id="username" name="username" placeholder="enter a username" required>
                         </div>
                     
                         <div class="input-group">
@@ -215,10 +212,13 @@
                             <label for="password">Password</label>
                             <input type="password" id="password" name="password" placeholder="enter your password" required>
                         </div>
+
+                        <?php if (!empty($error)) { echo "<p>" . htmlspecialchars($error) . "</p>"; } ?>
+
                         <button type="submit" class="signin-button">Sign Up</button>
                     </form>
 
-                    <h2 id="loginPrompt">Already have an account? <a href="login.php">Log in</a></h2>
+                    <h2 id="loginPrompt">Already have an account? <a href="index.php?controller=Auth&cmd=Login">Log in</a></h2>
                 </div>
             </div>
         </div>

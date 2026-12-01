@@ -169,17 +169,10 @@
             <button class="filter-button" data-filter="racing">Racing</button>
         </nav>
         <main class="store-grid" id="game-gird">
-            <!-- Attach the game-cards to the data base and inject using php from database -->
-            <a href="#" class="game-card" data-category="rpg">
-                <div class="image-container">
-                    <img src="https://cdn2.steamgriddb.com/thumb/c1b25edc06ffae57f9472050d7997405.jpg" alt="Cyber Odyssey 2099">
-                    <span class="price-tag">$59.99</span>
-                </div>
-                <div class="game-info">
-                    <h2 class="game-title">Cyber Punk</h2>
-                    <p class="game-genre">This is information about the game</p>
-                </div>
-            </a>
+            <?php foreach ($browseData as $game): ?>
+
+                <?php include __DIR__ . "/game-card.php"; ?>
+            <?php endforeach; ?>
         </main>
     </body>
 </html>

@@ -5,12 +5,13 @@
     
     <link rel="stylesheet" href="../../public/CSS/styles.css">
 
-    <?php require_once '../miscellaneous/navigation-bar.php'; ?>
+    <?php require_once '../views/miscellaneous/navigation-bar.php'; ?>
   </head>
   <body>
       <style>
       body {
-            background-image: url('../../public/images/bg-10-crowns.svg');
+            font-family: Arial, Helvetica, sans-serif;
+            background-image: url('../public/images/bg-10-crowns.svg');
             background-repeat: no-repeat;
             background-size: cover;
         }

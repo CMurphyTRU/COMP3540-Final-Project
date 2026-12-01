@@ -10,7 +10,8 @@
   <body>
       <style>
         body {
-            background-image: url('../../public/images/bg-10-crowns.svg');
+            font-family: Arial, Helvetica, sans-serif;
+            background-image: url('../public/images/bg-10-crowns.svg');
             background-repeat: no-repeat;
             background-size: cover;
         }
@@ -42,7 +43,7 @@
             /* From https://css.glass */
             position: relative;
             
-            width: 50%;
+            width: 50vw;
             height: auto;
 
             top: auto;
@@ -95,7 +96,8 @@
             flex-direction: column;
             margin-top: 30px;
             margin-bottom: 30px;
-            width: 100%;
+            width: 40vw;
+            
         }
 
         .input-group label {

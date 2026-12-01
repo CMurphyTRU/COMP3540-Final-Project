@@ -5,16 +5,16 @@
             <div class="inner-navigation-box">
                 <ul class="navigation-list">
                     <li>
-                        <a href="../browsing-system/gallery.php" class="retro-button">
+                        <a href="product-controller.php?cmd=BrowseProducts" class="retro-button">
                             <span class="button-icon">
-                                <img src="../../public/images/dpad-button.svg" class="navigation-dpad" alt="D-pad">
+                                <img src="../public/images/dpad-button.svg" class="navigation-dpad" alt="D-pad">
                             </span>
                             <span class="button-label">Home</span>
                         </a>
                     </li>
 
                     <li>
-                        <a href="../../views/miscellaneous/about-us.php" class="retro-button">
+                        <a href="information-controller.php?cmd=AboutUs"  class="retro-button">
                             <span class="button-icon">
                                 <div class="white-button-border">
                                     <span class="button-icon-circle" id="button1"></span>
@@ -27,14 +27,14 @@
                     <li>
                         <div class="navigation-pill-track">
                             <div class="navigation-pill-group">
-                                <a href="../../views/account-system/login.php" class="navigation-pill">Log In</a>
-                                <a href="../../views/account-system/signup.php" class="navigation-pill">Sign Up</a>
+                                <a href="auth-controller.php?cmd=Login" class="navigation-pill">Log In</a>
+                                <a href="auth-controller.php?cmd=SignUp" class="navigation-pill">Sign Up</a>
                             </div>
                         </div>
                     </li>
 
                     <li>
-                        <a href="../../views/policies/privacy-policy.php" class="retro-button">
+                        <a href="information-controller.php?cmd=PrivacyPolicy" class="retro-button">
                             <span class="button-icon">
                                 <div class="white-button-border">
                                     <span class="button-icon-circle" id="button2"></span>
@@ -45,7 +45,7 @@
                     </li>
 
                     <li>
-                        <a href="../../views/policies/terms.php" class="retro-button">
+                        <a href="information-controller.php?cmd=TermsAndConditions" class="retro-button">
                             <span class="button-icon">
                                 <div class="white-button-border">
                                     <span class="button-shape-shadow">

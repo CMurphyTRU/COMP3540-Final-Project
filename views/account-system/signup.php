@@ -10,7 +10,8 @@
   <body>
     <style>
       body {
-            background-image: url('../../public/images/bg-10-crowns.svg');
+            font-family: Arial, Helvetica, sans-serif;
+            background-image: url('../public/images/bg-10-crowns.svg');
             background-repeat: no-repeat;
             background-size: cover;
         }
@@ -76,7 +77,7 @@
         }
 
         .signup-container h1 {
-            font-size: 32px;
+            font-size: 42px;
             color: #D58936;
             margin: 0 0 20px 0;
             padding-bottom: 12px;

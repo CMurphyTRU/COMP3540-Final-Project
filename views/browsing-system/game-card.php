@@ -1,4 +1,4 @@
-<a href="?cmd=GameInfo&id=<?= (int)$game['game_id'] ?>"
+<a href="index.php?controller=Product&cmd=GameInfo&id=<?php echo (int)$game['game_id']; ?>"
    class="game-card"
    data-category="<?= htmlspecialchars(strtolower($game['genre'] ?? '')) ?>">
 

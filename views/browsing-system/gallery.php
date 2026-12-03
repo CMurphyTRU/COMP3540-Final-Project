@@ -10,6 +10,46 @@
                 /*https://www.w3schools.com/cssref/pr_background-attachment.php*/
                 /*background-attachment: scroll|fixed|local|initial|inherit;*/
                 background: #3C1518 center / cover no-repeat fixed;
+                scrollbar-width: none;
+            }
+
+            .scroll-arrow 
+            {
+                position: fixed;
+                right: 25px;
+                z-index: 1000;
+                width: 45px;
+                height: 45px;
+                border: 2px solid #D58936;
+                border-radius: 50%;
+                background: #3C1518;
+                color: #F2F3AE;
+                font-size: 25px;
+                cursor: pointer;
+                display: none;
+            }
+
+            #scroll-up 
+            {
+                top: 170px;
+            }
+
+            #scroll-down 
+            {
+                bottom: 20px;
+            }
+
+            html, body 
+            {
+                min-height: 100%;
+                margin: 0;
+            }
+
+            body 
+            {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
             }
             
             .filter-bar
@@ -66,19 +106,22 @@
                 background: linear-gradient(to top, #69140E 0%, transparent 15%);
             }
 
-            .store-grid
+            .store-grid 
             {
                 display: flex;
                 flex-wrap: wrap;
                 gap: 24px;
                 max-width: 1200px;
                 margin: 0 auto;
+                flex: 1;
+                align-content: flex-start;
             }
 
             .game-card
             {
                 flex: 1 1 250px;
                 max-width: 280px;
+                align-self: flex-start;
                 background-color: #1e1e1e;
                 border-radius: 8px;
                 overflow: hidden;
@@ -151,6 +194,9 @@
             {
                 font-size: 0.85rem;
                 color: #9ca3af;
+                height: 2.4em;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
         </style>
         <script>
@@ -161,6 +207,17 @@
         </script>
     </head>
     <body>
+        <?php
+            if (!empty($_SESSION["store_alert"]))
+            {
+        ?>
+                <script>
+                    alert("<?php echo $_SESSION["store_alert"]; ?>");
+                </script>
+        <?php
+                unset($_SESSION["store_alert"]);
+            }
+        ?>
         <nav class="filter-bar">
             <button class="filter-button active" data-filter="all">All Games</button>
             <button class="filter-button" data-filter="rpg">RPG</button>
@@ -174,5 +231,96 @@
                 <?php include __DIR__ . "/game-card.php"; ?>
             <?php endforeach; ?>
         </main>
+        <div style="margin-top: 25px"></div>
+        <?php require_once __DIR__ . '/../miscellaneous/footer.php'; ?>
+        <button id="scroll-up" class="scroll-arrow">↑</button>
+        <button id="scroll-down" class="scroll-arrow">↓</button>
+
+        <script>
+            var scrollContainer = document.querySelector(".scroll-container");
+
+            if (!scrollContainer)
+            {
+                scrollContainer = document.querySelector(".confirmation-section");
+            }
+
+            var upButton = document.getElementById("scroll-up");
+            var downButton = document.getElementById("scroll-down");
+
+            function updateScrollButtons()
+            {
+                var scrollPosition;
+                var containerHeight;
+                var visibleHeight;
+
+                if (scrollContainer)
+                {
+                    scrollPosition = scrollContainer.scrollTop;
+                    containerHeight = scrollContainer.scrollHeight;
+                    visibleHeight = scrollContainer.clientHeight;
+                }
+                else
+                {
+                    scrollPosition = window.scrollY;
+                    containerHeight = document.documentElement.scrollHeight;
+                    visibleHeight = window.innerHeight;
+                }
+
+                if (scrollPosition > 0)
+                {
+                    upButton.style.display = "block";
+                }
+                else
+                {
+                    upButton.style.display = "none";
+                }
+
+                if (scrollPosition + visibleHeight < containerHeight - 5)
+                {
+                    downButton.style.display = "block";
+                }
+                else
+                {
+                    downButton.style.display = "none";
+                }
+            }
+
+            if (scrollContainer)
+            {
+                scrollContainer.addEventListener("scroll", updateScrollButtons);
+            }
+            else
+            {
+                window.addEventListener("scroll", updateScrollButtons);
+            }
+
+            window.addEventListener("resize", updateScrollButtons);
+
+            upButton.addEventListener("click", function()
+            {
+                if (scrollContainer)
+                {
+                    scrollContainer.scrollTo(0, 0);
+                }
+                else
+                {
+                    window.scrollTo(0, 0);
+                }
+            });
+
+            downButton.addEventListener("click", function()
+            {
+                if (scrollContainer)
+                {
+                    scrollContainer.scrollTo(0, scrollContainer.scrollHeight);
+                }
+                else
+                {
+                    window.scrollTo(0, document.documentElement.scrollHeight);
+                }
+            });
+
+            updateScrollButtons();
+        </script>
     </body>
 </html>

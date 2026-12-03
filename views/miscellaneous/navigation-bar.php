@@ -5,7 +5,7 @@
             <div class="inner-navigation-box">
                 <ul class="navigation-list">
                     <li>
-                        <a href="product-controller.php?cmd=BrowseProducts" class="retro-button">
+                        <a href="index.php?controller=Product&cmd=browse-products" class="retro-button">
                             <span class="button-icon">
                                 <img src="../public/images/dpad-button.svg" class="navigation-dpad" alt="D-pad">
                             </span>
@@ -14,7 +14,7 @@
                     </li>
 
                     <li>
-                        <a href="information-controller.php?cmd=AboutUs"  class="retro-button">
+                        <a href="index.php?controller=Information&cmd=AboutUs" class="retro-button">
                             <span class="button-icon">
                                 <div class="white-button-border">
                                     <span class="button-icon-circle" id="button1"></span>
@@ -24,38 +24,52 @@
                         </a>
                     </li>
 
-                    <li>
-                        <div class="navigation-pill-track">
-                            <div class="navigation-pill-group">
-                                <a href="auth-controller.php?cmd=Login" class="navigation-pill">Log In</a>
-                                <a href="auth-controller.php?cmd=SignUp" class="navigation-pill">Sign Up</a>
+                    <?php if (!empty($_SESSION["user_id"])) { ?>
+                        <li>
+                            <div class="navigation-pill-track">
+                                <div class="navigation-pill-group">
+                                    <a href="index.php?controller=User&cmd=Account" class="navigation-pill">Account</a>
+                                    <a href="index.php?controller=Auth&cmd=logout" class="navigation-pill">Log Out</a>
+                                </div>
                             </div>
-                        </div>
-                    </li>
+                        </li>
 
-                    <li>
-                        <a href="information-controller.php?cmd=PrivacyPolicy" class="retro-button">
-                            <span class="button-icon">
-                                <div class="white-button-border">
-                                    <span class="button-icon-circle" id="button2"></span>
-                                </div>
-                            </span>
-                            <span class="button-label">Privacy</span>
-                        </a>
-                    </li>
+                        <li>
+                            <a href="index.php?controller=Cart&cmd=ShoppingCart" class="retro-button">
+                                <span class="button-icon">
+                                    <div class="white-button-border">
+                                        <span class="button-icon-circle" id="button2"></span>
+                                    </div>
+                                </span>
+                                <span class="button-label">Cart</span>
+                            </a>
+                        </li>
 
-                    <li>
-                        <a href="information-controller.php?cmd=TermsAndConditions" class="retro-button">
-                            <span class="button-icon">
-                                <div class="white-button-border">
-                                    <span class="button-shape-shadow">
-                                        <span class="button-icon-circle" id="button3"></span>
-                                    </span>
+                        <li>
+                            <a href="index.php?controller=User&cmd=PurchaseHistory" class="retro-button">
+                                <span class="button-icon">
+                                    <div class="white-button-border">
+                                        <span class="button-shape-shadow">
+                                            <span class="button-icon-circle" id="button3"></span>
+                                        </span>
+                                    </div>
+                                </span>
+                                <span class="button-label">My Games</span>
+                            </a>
+                        </li>
+
+                    <?php } else { ?>
+
+                        <li>
+                            <div class="navigation-pill-track">
+                                <div class="navigation-pill-group">
+                                    <a href="index.php?controller=Auth&cmd=Login" class="navigation-pill">Log In</a>
+                                    <a href="index.php?controller=Auth&cmd=SignUp" class="navigation-pill">Sign Up</a>
                                 </div>
-                            </span>
-                            <span class="button-label">Terms</span>
-                        </a>
-                    </li>
+                            </div>
+                        </li>
+
+                    <?php } ?>
                 </ul>
             </div>
         </nav>
@@ -383,7 +397,7 @@
         {
             text-align: center;
 
-            color: #2B1012;
+            color: #F2F3AE;
 
             font-family: Georgia, serif;
             font-size: 14px;
@@ -391,11 +405,23 @@
             letter-spacing: 1px;
             text-transform: uppercase;
 
-            /*horizontal offset, vertical offset, blur radius, shadow color*/
-            text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.8), 0 1px 1px rgba(242, 243, 174, 0.12);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
 
             transition: color 0.3s ease, text-shadow 0.3s ease;
         }   
+
+        .retro-button:focus-visible
+        {
+            outline: 2px solid #D58936;
+            outline-offset: 5px;
+            border-radius: 8px;
+        }
+
+        .navigation-pill:focus-visible
+        {
+            outline: 2px solid #A44200;
+            outline-offset: 3px;
+        }
 
         .retro-button:hover .button-label
         {

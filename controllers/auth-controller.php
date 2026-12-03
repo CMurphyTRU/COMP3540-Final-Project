@@ -90,11 +90,12 @@
             
             session_destroy();
 
-            header("Location: index.php?controller=Auth&cmd=Login");
+            header("Location: index.php?controller=Product&cmd=browse-products");
             exit;
 
         default:
-            echo "<p>Unknown command!</p>"; //change this to an error page
+            http_response_code(404);
+            echo "Page Not Found.";
             break;
     }
 ?>

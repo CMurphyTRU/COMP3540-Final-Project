@@ -9,6 +9,37 @@
   </head>
   <body>
       <style>
+        html
+        {
+            scroll-behavior: smooth;
+        }
+
+        .scroll-arrow 
+        {
+            position: fixed;
+            right: 25px;
+            z-index: 1000;
+            width: 45px;
+            height: 45px;
+            border: 2px solid #D58936;
+            border-radius: 50%;
+            background: #3C1518;
+            color: #F2F3AE;
+            font-size: 25px;
+            cursor: pointer;
+            display: none;
+        }
+
+        #scroll-up 
+        {
+            top: 170px;
+        }
+
+        #scroll-down 
+        {
+            bottom: 20px;
+        }
+
       body {
             font-family: Arial, Helvetica, sans-serif;
             background-image: url('../public/images/bg-10-crowns.svg');
@@ -67,7 +98,7 @@
 
         }
       </style>
-      
+
       <div class="scroll-container">
         <div class="glasscard">
             <div class="privacyPolicy">
@@ -178,5 +209,52 @@
             </div>
         </div>
       </div>
+    <button id="scroll-up" class="scroll-arrow">↑</button>
+    <button id="scroll-down" class="scroll-arrow">↓</button>
+
+    <script>
+        var scrollContainer = document.querySelector(".scroll-container");
+        var upButton = document.getElementById("scroll-up");
+        var downButton = document.getElementById("scroll-down");
+
+        function updateScrollButtons()
+        {
+            var scrollPosition = scrollContainer.scrollTop;
+            var containerHeight = scrollContainer.scrollHeight;
+            var visibleHeight = scrollContainer.clientHeight;
+
+            if (scrollPosition > 0)
+            {
+                upButton.style.display = "block";
+            }
+            else
+            {
+                upButton.style.display = "none";
+            }
+
+            if (scrollPosition + visibleHeight < containerHeight - 5)
+            {
+                downButton.style.display = "block";
+            }
+            else
+            {
+                downButton.style.display = "none";
+            }
+        }
+
+        scrollContainer.addEventListener("scroll", updateScrollButtons);
+
+        upButton.addEventListener("click", function()
+        {
+            scrollContainer.scrollTo(0, 0);
+        });
+
+        downButton.addEventListener("click", function()
+        {
+            scrollContainer.scrollTo(0, scrollContainer.scrollHeight);
+        });
+
+        updateScrollButtons();
+    </script>
   </body>
 </html>

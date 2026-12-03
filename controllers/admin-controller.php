@@ -7,7 +7,8 @@
             include "../views/miscellaneous/admin-control-pannel.php";
             break;
         default:
-            include ""; //change this to an error page
+            http_response_code(404);
+            echo "Page Not Found.";
             break;
     }
 ?>

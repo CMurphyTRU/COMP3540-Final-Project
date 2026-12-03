@@ -69,6 +69,7 @@ CREATE TABLE game_images
     game_image_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     game_id INT UNSIGNED NOT NULL,
     image_path VARCHAR(500) NOT NULL,
+    image_type ENUM('banner', 'screenshot') NOT NULL DEFAULT 'screenshot',
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     created_by INT UNSIGNED NULL,
     FOREIGN KEY (game_id) REFERENCES gallery(game_id) ON DELETE CASCADE,

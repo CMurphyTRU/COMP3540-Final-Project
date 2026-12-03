@@ -1,18 +1,49 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Hello World!</title>
+    <title>Account</title>
     
-    <link rel="stylesheet" href="../../public/CSS/styles.css">
+    <link rel="stylesheet" href="/COMP3540-Final-Project/public/CSS/styles.css">
 
-    <?php require_once '../miscellaneous/navigation-bar.php'; ?>
+    <?php require_once __DIR__ . '/../miscellaneous/navigation-bar.php'; ?>
   </head>
   <body>
       <style>
         body {
-            background-image: url('../../public/images/bg-10-crowns.svg');
+            background-image: url('/COMP3540-Final-Project/public/images/bg-10-crowns.svg');
             background-repeat: no-repeat;
             background-size: cover;
+        }
+
+        html 
+        {
+            scrollbar-width: none;
+        }
+
+        .scroll-arrow 
+        {
+            position: fixed;
+            right: 25px;
+            z-index: 1000;
+            width: 45px;
+            height: 45px;
+            border: 2px solid #D58936;
+            border-radius: 50%;
+            background: #3C1518;
+            color: #F2F3AE;
+            font-size: 25px;
+            cursor: pointer;
+            display: none;
+        }
+
+        #scroll-up 
+        {
+            top: 170px;
+        }
+
+        #scroll-down 
+        {
+            bottom: 20px;
         }
 
         .scroll-container {
@@ -35,6 +66,7 @@
 
             scrollbar-width: none;
             
+            min-height: 100%;
         }
 
         .glasscard
@@ -189,7 +221,7 @@
             margin-left: auto;
         }
 
-        .viewCodeButton button {
+        .viewCodeButton a {
             background: #D58936;
             color: #F2F3AE; 
             text-transform: uppercase;
@@ -204,15 +236,20 @@
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             cursor: pointer;  
             font-family: Georgia, serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-sizing: border-box; /* https://www.w3schools.com/css/css3_box-sizing.asp */
         }
 
-        .viewCodeButton button:hover
+        .viewCodeButton a:hover
         {
             transform: translateY(-2px);
             box-shadow: 0 10px 1px #A44200;
         }
 
-        .viewCodeButton button:active
+        .viewCodeButton a:active
         {
             transform: translateY(6px);
             box-shadow: 0 2px 1px #A44200;
@@ -255,110 +292,117 @@
                 </div>
 
                 <div class="userInformation">
-                    <h1>FirstName LastName</h1>
-                    <p>Email Address</p>
+                    <h1><?php echo htmlspecialchars($user['username'] ?? 'Username unavailable'); ?></h1>
+                    <p><?php echo htmlspecialchars($user['email'] ?? 'Email unavailable'); ?></p>
                 </div>
             </div>
         <div class="recentPurchases">
             <div class="RPHeader">
-                <h1>Recent Purchases</h1>
-                <h1 id="view-all-recent-purchases"><a href="../product-system/purchase-history.php">View all</a></h2>
+                <h1>Your Games</h1>
+                <h1 id="view-all-recent-purchases"><a href="index.php?controller=User&cmd=PurchaseHistory">View all</a></h2>
                 
             </div>
             <hr id="RPHR">
             
             <div class="sunken-box">
-                
-            <!-- TEMPORARY - TO BE REPLACED WITH DATABASE CODE -->
-            <?php
-            $purchases = 
-            [
-                [
-                    "title" => "Cyberpunk 2077",
-                    "image" => "../../public/images/cyberpunk2077.jpg",
-                    "date" => "2026-11-12",
-                    "price" => 79.99
-                ],
-                [
-                    "title" => "Elden Ring",
-                    "image" => "../../public/images/eldenring.jpg",
-                    "date" => "2026-11-12",
-                    "price" => 79.99
-                ],
-                [
-                    "title" => "Stardew Valley",
-                    "image" => "../../public/images/stardewvalley.png",
-                    "date" => "2026-11-12",
-                    "price" => 39.99
-                ],
-                [
-                    "title" => "Stardew Valley",
-                    "image" => "../../public/images/stardewvalley.png",
-                    "date" => "2026-11-12",
-                    "price" => 39.99
-                ],
-                [
-                    "title" => "Elden Ring",
-                    "image" => "../../public/images/eldenring.jpg",
-                    "date" => "2026-11-12",
-                    "price" => 79.99
-                ],
-                [
-                    "title" => "Stardew Valley",
-                    "image" => "../../public/images/stardewvalley.png",
-                    "date" => "2026-11-12",
-                    "price" => 39.99
-                ],
-                [
-                    "title" => "Elden Ring",
-                    "image" => "../../public/images/eldenring.jpg",
-                    "date" => "2026-11-12",
-                    "price" => 79.99
-                ],
-                [
-                    "title" => "Stardew Valley",
-                    "image" => "../../public/images/stardewvalley.png",
-                    "date" => "2026-11-12",
-                    "price" => 39.99
-                ],
-                [
-                    "title" => "Elden Ring",
-                    "image" => "../../public/images/eldenring.jpg",
-                    "date" => "2026-11-12",
-                    "price" => 79.99
-                ],
-                [
-                    "title" => "Stardew Valley",
-                    "image" => "../../public/images/stardewvalley.png",
-                    "date" => "2026-11-12",
-                    "price" => 39.99
-                ],
-                [
-                    "title" => "Elden Ring",
-                    "image" => "../../public/images/eldenring.jpg",
-                    "date" => "2026-11-12",
-                    "price" => 79.99
-                ],
-                [
-                    "title" => "Stardew Valley",
-                    "image" => "../../public/images/stardewvalley.png",
-                    "date" => "2026-11-12",
-                    "price" => 39.99
-                ],
-            ];
-
-            foreach (array_slice($purchases, 0, 3) as $purchase) {
-                require 'purchaseCard.php';
-            }
-            ?>
-            <!-- END TEMPORARY CODE -->
-
-                    </div>
-                </div>
+                <?php
+                    foreach ($purchases as $purchase) 
+                    {
+                        require __DIR__ . '/purchaseCard.php';
+                    }
+                ?>
             </div>
       </div>
-      
-      
-      
+    </div>
+    <?php require_once __DIR__ . '/../miscellaneous/footer.php'; ?>
+    <button id="scroll-up" class="scroll-arrow">↑</button>
+        <button id="scroll-down" class="scroll-arrow">↓</button>
+
+        <script>
+            var scrollContainer = document.querySelector(".scroll-container");
+
+            if (!scrollContainer)
+            {
+                scrollContainer = document.querySelector(".confirmation-section");
+            }
+
+            var upButton = document.getElementById("scroll-up");
+            var downButton = document.getElementById("scroll-down");
+
+            function updateScrollButtons()
+            {
+                var scrollPosition;
+                var containerHeight;
+                var visibleHeight;
+
+                if (scrollContainer)
+                {
+                    scrollPosition = scrollContainer.scrollTop;
+                    containerHeight = scrollContainer.scrollHeight;
+                    visibleHeight = scrollContainer.clientHeight;
+                }
+                else
+                {
+                    scrollPosition = window.scrollY;
+                    containerHeight = document.documentElement.scrollHeight;
+                    visibleHeight = window.innerHeight;
+                }
+
+                if (scrollPosition > 0)
+                {
+                    upButton.style.display = "block";
+                }
+                else
+                {
+                    upButton.style.display = "none";
+                }
+
+                if (scrollPosition + visibleHeight < containerHeight - 5)
+                {
+                    downButton.style.display = "block";
+                }
+                else
+                {
+                    downButton.style.display = "none";
+                }
+            }
+
+            if (scrollContainer)
+            {
+                scrollContainer.addEventListener("scroll", updateScrollButtons);
+            }
+            else
+            {
+                window.addEventListener("scroll", updateScrollButtons);
+            }
+
+            window.addEventListener("resize", updateScrollButtons);
+
+            upButton.addEventListener("click", function()
+            {
+                if (scrollContainer)
+                {
+                    scrollContainer.scrollTo(0, 0);
+                }
+                else
+                {
+                    window.scrollTo(0, 0);
+                }
+            });
+
+            downButton.addEventListener("click", function()
+            {
+                if (scrollContainer)
+                {
+                    scrollContainer.scrollTo(0, scrollContainer.scrollHeight);
+                }
+                else
+                {
+                    window.scrollTo(0, document.documentElement.scrollHeight);
+                }
+            });
+
+            updateScrollButtons();
+        </script>
   </body>
 </html>

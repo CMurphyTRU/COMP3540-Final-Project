@@ -1,4 +1,25 @@
 
+<?php
+    if (empty($shoppingCart))
+    {
+        header("Location: index.php?controller=Cart&cmd=ShoppingCart");
+        exit;
+    }
+
+    $subtotal = 0;
+
+    foreach ($shoppingCart as $item)
+    {
+        $subtotal += (float)$item['price'];
+    }
+
+    $gst = round($subtotal * 0.05, 2);
+    $pst = round($subtotal * 0.07, 2);
+
+    $taxes = $gst + $pst;
+    $total = $subtotal + $taxes;
+?>
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -184,6 +205,17 @@
                 padding-left: 20px;
             }
 
+            .payment-form
+            {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 25px;
+                width: 100%;
+                margin: 0;
+            }
+
             .pay-card
             {
                 display: flex;
@@ -196,9 +228,23 @@
                 height: 70px;
                 margin-bottom: 15px;
                 transition: 0.2s;
+                position: relative;
             }
 
-            .pay-card:not(.selected):hover
+            .pay-card.unavailable
+            {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+
+            .demo-warning
+            {
+                color: #D58936;
+                font-size: 13px;
+                margin-bottom: 20px;
+            }
+
+            .pay-card:not(.selected):not(.unavailable):hover
             {
                 cursor: pointer;
                 background-color: #493b30;
@@ -210,6 +256,17 @@
             {
                 border-color: #D58936;
                 box-shadow: 0 0 10px rgba(213, 136, 54, 0.3);
+            }
+
+            .pay-card input[type="radio"]
+            {
+                position: absolute;
+                opacity: 0;
+            }
+
+            .pay-card:focus-within
+            {
+                outline: 2px solid #D58936;
             }
 
             .pay-card img
@@ -427,77 +484,93 @@
                 </div>
             </div>
             <div class="payment-section">
-                <div class="payment-method">
-                    <h1 class="title">Payment Method</h1>
-                    <div class="pay-card selected">
-                        <img src="/images/card.svg" alt="Credit Card">
-                        <p>Credit / Debit Card</p>
-                        <div class="dot active"></div>
-                    </div>
-                    <div class="pay-card">
-                        <img src="/images/paypal.svg" alt="PayPal">
-                        <p>PayPal</p>
-                        <div class="dot"></div>
-                    </div>
-                    <div class="pay-card">
-                        <img src="/images/gift-card.svg" alt="Gift Card">
-                        <p>Gift Card / Store Credit</p>
-                        <div class="dot"></div>
-                    </div>
-                </div>
-                <div class="card-details">
-                    <h1 class="title">Card Details</h1>
-
-                    <div class="input-label">Card Number</div>
-                    <input class="detail-input" type="text" placeholder="1234 5678 9012 3456">
-
-                    <div class="detail-row">
-                        <div>
-                            <div class="input-label">Expiration Date</div>
-                            <input class="detail-input" type="text" placeholder="MM / YY">
+                <?php if (!empty($checkoutError)) { ?>
+                    <p class="demo-warning"><?php echo htmlspecialchars($checkoutError); ?></p>
+                <?php } ?>
+                <form class="payment-form" method="POST" action="index.php?controller=Cart&cmd=Order">
+                    <div class="payment-method">
+                        <h1 class="title">Payment Method</h1>
+                        <label class="pay-card selected">
+                            <input type="radio" name="payment_method" value="card" checked required>
+                            <img src="/COMP3540-Final-Project/public/images/card.svg" alt="Credit Card">
+                            <p>Credit / Debit Card</p>
+                            <div class="dot active"></div>
+                        </label>
+                        <div class="pay-card unavailable">
+                            <img src="/COMP3540-Final-Project/public/images/paypal.svg" alt="PayPal">
+                            <p>PayPal (Coming Soon)</p>
+                            <div class="dot"></div>
                         </div>
-                        <div>
-                            <div class="input-label">CVC</div>
-                            <input class="detail-input" type="text" placeholder="123">
+                        <div class="pay-card unavailable">
+                            <img src="/COMP3540-Final-Project/public/images/gift-card.svg" alt="Gift Card">
+                            <p>Gift Card / Store Credit (Coming Soon)</p>
+                            <div class="dot"></div>
                         </div>
                     </div>
-
-                    <div class="input-label">Name on Card</div>
-                    <input class="detail-input" type="text" placeholder="John Doe">
-                </div>
-                <div class="order-summary">
-                    <h1 class="title">Order Summary</h1>
-
-                    <!-- inject php for each game from database -->
-                    <div class="summary-game">
-                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_600x900.jpg" alt="Cyberpunk 2077">
-
-                        <div class="game-info">
-                            <div class="game-name">Cyberpunk 2077</div>
-                            <div class="game-platform">PC &bull; Digital Key</div>
+                    <div class="card-details">
+                        <h1 class="title">Card Details</h1>
+                        <p class="demo-warning">Demo checkout only. Do not enter real card information.</p>
+                        <label class="input-label" for="cardNumber">Card Number</label>
+                        <input class="detail-input" id="cardNumber" type="text" placeholder="1234 5678 9012 3456" autocomplete="off" inputmode="numeric" maxlength="23" pattern="[0-9 ]{13,23}" required>
+                        <div class="detail-row">
+                            <div>
+                                <label class="input-label" for="expiryDate">Expiration Date</label>
+                                <input class="detail-input" id="expiryDate" type="text" placeholder="MM/YY" maxlength="7" pattern="(0[1-9]|1[0-2])/([0-9]{2}|[0-9]{4})" autocomplete="off" required>
+                            </div>
+                            <div>
+                                <label class="input-label" for="cvc">CVC</label>
+                                <input class="detail-input" id="cvc" type="text" placeholder="123" inputmode="numeric" maxlength="4" pattern="[0-9]{3,4}" autocomplete="off" required>
+                            </div>
                         </div>
-
-                        <div class="game-price">$59.99</div>
+                        <label class="input-label" for="cardholderName">Name on Card</label>
+                        <input class="detail-input" id="cardholderName" type="text" placeholder="John Doe" autocomplete="off" required>
                     </div>
-
-                    <div class="summary-line">
-                        <span>Subtotal</span>
-                        <span>$59.99</span>
+                    <div class="order-summary">
+                        <h1 class="title">Order Summary</h1>
+                        <?php foreach ($shoppingCart as $item) { ?>
+                            <div class="summary-game">
+                                <?php if (!empty($item['image_path'])) { ?>
+                                    <img
+                                        src="<?php echo htmlspecialchars($item['image_path'], ENT_QUOTES, 'UTF-8'); ?>"
+                                        alt="<?php echo htmlspecialchars($item['game_name'], ENT_QUOTES, 'UTF-8'); ?>"
+                                    >
+                                <?php } ?>
+                                <div class="game-info">
+                                    <div class="game-name">
+                                        <?php echo htmlspecialchars($item['game_name'], ENT_QUOTES, 'UTF-8'); ?>
+                                    </div>
+                                </div>
+                                <div class="game-price">
+                                    $<?php echo number_format((float)$item['price'], 2); ?>
+                                </div>
+                            </div>
+                        <?php } ?>
+                        <div class="summary-line">
+                            <span>Subtotal</span>
+                            <span>$<?php echo number_format($subtotal, 2); ?></span>
+                        </div>
+                        <div class="summary-line">
+                            <span>GST (5%)</span>
+                            <span>$<?php echo number_format($gst, 2); ?></span>
+                        </div>
+                        <div class="summary-line">
+                            <span>PST (7%)</span>
+                            <span>$<?php echo number_format($pst, 2); ?></span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Taxes</span>
+                            <span>$<?php echo number_format($taxes, 2); ?></span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <span>$<?php echo number_format($total, 2); ?></span>
+                        </div>
+                        <button type="submit" class="place-order"> PLACE ORDER</button>
+                        <div class="secure-note">Demo checkout. No payment processor is connected.</div>
                     </div>
-                    <div class="summary-line">
-                        <span>GST (5%)</span>
-                        <span>$3.00</span>
-                    </div>
-                    <div class="summary-total">
-                        <span>Total</span>
-                        <span>$62.99</span>
-                    </div>
-                    <button class="place-order">PLACE ORDER</button>
-                    <div class="secure-note">
-                        Your payment information is secure.
-                    </div>
-                </div>
+                </form>
             </div>
         </div>
     </body>
+    <?php require_once __DIR__ . '/../miscellaneous/footer.php'; ?>
 </html>

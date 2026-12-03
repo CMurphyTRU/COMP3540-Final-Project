@@ -212,6 +212,34 @@
             height: 24px;
             cursor: pointer;
         }
+
+        .guest-button 
+        {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #3C1518;
+            color: #F2F3AE;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 20px;
+            font-family: Georgia, serif;
+
+            border-radius: 8px;
+            height: 60px;
+            width: 100%;
+            margin-top: 20px;
+
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
+        .guest-button:hover 
+        {
+            background: #69140E;
+        }
       </style>
       
       <div class="scroll-container">
@@ -244,6 +272,7 @@
                         <?php if (!empty($error)) {echo "<p>" . htmlspecialchars($error) . "</p>"; } ?>
 
                         <button type="submit" class="login-button">Log In</button>
+                        <a href="index.php?controller=Product&cmd=browse-products" class="guest-button">Continue as Guest</a>
                         <h2 id="signupPrompt">Don't have an account? <a href="index.php?controller=Auth&cmd=SignUp">Sign up</a></h2>
                     </form>
                 </div>

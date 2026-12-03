@@ -108,4 +108,22 @@
 
         return $ok ? $newId : 0;
     }
+    
+    function findUserAccount($conn, $user_id)
+    {
+        $sql = "SELECT username, email FROM login WHERE user_id = ?";
+
+        $stmt = mysqli_prepare($conn, $sql);
+
+        if (!$stmt) 
+            return false;
+
+        mysqli_stmt_bind_param($stmt, "i", $user_id);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
+        $user = mysqli_fetch_assoc($result);
+        mysqli_stmt_close($stmt);
+
+        return $user;
+    }
 ?>

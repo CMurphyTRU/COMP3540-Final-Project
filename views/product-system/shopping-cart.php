@@ -1,27 +1,82 @@
+<?php
+    $subtotal = 0;
+
+    foreach ($shoppingCart as $item)
+    {
+        $subtotal += (float)$item['price'];
+    }
+
+    $gst = round($subtotal * 0.05, 2);
+    $pst = round($subtotal * 0.07, 2);
+
+    $taxes = $gst + $pst;
+    $total = $subtotal + $taxes;
+?>
+
 <!DOCTYPE html>
 <html>
   <head>
     <title>Log in</title>
     
-    <link rel="stylesheet" href="../../public/CSS/styles.css">
+    <link rel="stylesheet" href="./COMP3540-Final-Project/public/CSS/styles.css">
 
-    <?php require_once '../miscellaneous/navigation-bar.php'; ?>
+    <?php require_once __DIR__ . '/../miscellaneous/navigation-bar.php'; ?>
   </head>
   <body>
     <style>
         body {
-            background-image: url('../../public/images/bg-10-crowns.svg');
+            background-image: url('/COMP3540-Final-Project/public/images/bg-10-crowns.svg');
             background-repeat: no-repeat;
             background-size: cover;
         }
 
+        .scroll-arrow 
+        {
+            position: fixed;
+            right: 25px;
+            z-index: 1000;
+            width: 45px;
+            height: 45px;
+            border: 2px solid #D58936;
+            border-radius: 50%;
+            background: #3C1518;
+            color: #F2F3AE;
+            font-size: 25px;
+            cursor: pointer;
+            display: none;
+        }
+
+        #scroll-up 
+        {
+            top: 170px;
+        }
+
+        #scroll-down 
+        {
+            bottom: 20px;
+        }
+
+        html
+        {
+            scrollbar-width: none;
+        }
+
+        html, body 
+        {
+            margin: 0;
+            width: 100%;
+            min-height: 100%;
+        }
+
         .scroll-container {
             position: fixed;
-
-            top: 0px;
+            top: 0;
             bottom: 0;
             left: 0;
             right: 0;
+
+            width: 100%;
+            box-sizing: border-box;
 
             overflow-y: auto;
             overflow-x: hidden;
@@ -31,8 +86,6 @@
             align-items: center;
 
             padding-top: 150px;
-            box-sizing: border-box;
-
             scrollbar-width: none;
             
         }
@@ -41,20 +94,17 @@
         {
             /* From https://css.glass */
             position: relative;
-            
             width: 80%;
             height: auto;
+            box-sizing: border-box;
 
-            top: auto;
-            margin: 20px 0;
+            margin: 20px auto;
             flex-shrink: 0;
-            
-            
+
             background: rgba(255, 255, 255, 0);
             border-radius: 16px;
-            
             box-shadow: 0 4px 30px rgba(0, 0, 0, 1);
-            
+
             backdrop-filter: blur(13.6px);
             -webkit-backdrop-filter: blur(13.6px);
         }
@@ -262,42 +312,124 @@
                 <hr id="RPHR">
                 <div class="sunken-box">
                 <?php 
-                $cart = [
-                    [
-                        "title" => "Cyberpunk 2077",
-                        "image" => "../../public/images/cyberpunk2077.jpg",
-                        "price" => 79.99,
-                    ],
-                    [
-                        "title" => "Elden Ring",
-                        "image" => "../../public/images/eldenring.jpg",
-                        "price" => 79.99,   
-                    ]
-                ];
-
-                foreach ($cart as $item) {
-                    require 'cart-item.php';
+                if (empty($shoppingCart))
+                {
+                    echo "<p>Your shopping cart is empty.</p>";
+                }
+                else
+                {
+                    foreach ($shoppingCart as $item) 
+                    {
+                        require __DIR__ . '/cart-item.php';
+                    }
                 }
                 ?>
                 </div>
-
                 <div class="purchaseInformationContainer">
                     <div class="purchaseInformation">
-                        <p>Subtotal: $159.98</p>
-                        <p>Taxes: $19.20</p>
+                        <p>Subtotal: $<?php echo number_format($subtotal, 2); ?></p>
+                        <p>GST (5%): $<?php echo number_format($gst, 2); ?></p>
+                        <p>PST (7%): $<?php echo number_format($pst, 2); ?></p>
+                        <p>Taxes: $<?php echo number_format($taxes, 2); ?></p>
                     </div>
                 </div>
-                    
                 <hr/>
                 <div class="totalAndCheckout">
-                    <h2>Total: $179.18</h2>
-                    <button type="button" id="checkoutButton">Checkout</button>
+                    <h2>Total: $<?php echo number_format($total, 2); ?></h2>
+                    <button type="button" id="checkoutButton" onclick="window.location.href='index.php?controller=Cart&cmd=Payment'">Checkout</button>
                 </div>
-                
-                    
-                
             </div>
         </div>
+        <?php require_once __DIR__ . '/../miscellaneous/footer.php'; ?>
+        <button id="scroll-up" class="scroll-arrow">↑</button>
+    <button id="scroll-down" class="scroll-arrow">↓</button>
+
+    <script>
+        var scrollContainer = document.querySelector(".scroll-container");
+
+        if (!scrollContainer)
+        {
+            scrollContainer = document.querySelector(".confirmation-section");
+        }
+
+        var upButton = document.getElementById("scroll-up");
+        var downButton = document.getElementById("scroll-down");
+
+        function updateScrollButtons()
+        {
+            var scrollPosition;
+            var containerHeight;
+            var visibleHeight;
+
+            if (scrollContainer)
+            {
+                scrollPosition = scrollContainer.scrollTop;
+                containerHeight = scrollContainer.scrollHeight;
+                visibleHeight = scrollContainer.clientHeight;
+            }
+            else
+            {
+                scrollPosition = window.scrollY;
+                containerHeight = document.documentElement.scrollHeight;
+                visibleHeight = window.innerHeight;
+            }
+
+            if (scrollPosition > 0)
+            {
+                upButton.style.display = "block";
+            }
+            else
+            {
+                upButton.style.display = "none";
+            }
+
+            if (scrollPosition + visibleHeight < containerHeight - 5)
+            {
+                downButton.style.display = "block";
+            }
+            else
+            {
+                downButton.style.display = "none";
+            }
+        }
+
+        if (scrollContainer)
+        {
+            scrollContainer.addEventListener("scroll", updateScrollButtons);
+        }
+        else
+        {
+            window.addEventListener("scroll", updateScrollButtons);
+        }
+
+        window.addEventListener("resize", updateScrollButtons);
+
+        upButton.addEventListener("click", function()
+        {
+            if (scrollContainer)
+            {
+                scrollContainer.scrollTo(0, 0);
+            }
+            else
+            {
+                window.scrollTo(0, 0);
+            }
+        });
+
+        downButton.addEventListener("click", function()
+        {
+            if (scrollContainer)
+            {
+                scrollContainer.scrollTo(0, scrollContainer.scrollHeight);
+            }
+            else
+            {
+                window.scrollTo(0, document.documentElement.scrollHeight);
+            }
+        });
+
+        updateScrollButtons();
+    </script>
     </div>
   </body>
 </html>

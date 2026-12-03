@@ -410,19 +410,6 @@
             transition: color 0.3s ease, text-shadow 0.3s ease;
         }   
 
-        .retro-button:focus-visible
-        {
-            outline: 2px solid #D58936;
-            outline-offset: 5px;
-            border-radius: 8px;
-        }
-
-        .navigation-pill:focus-visible
-        {
-            outline: 2px solid #A44200;
-            outline-offset: 3px;
-        }
-
         .retro-button:hover .button-label
         {
             color: #F2F3AE;

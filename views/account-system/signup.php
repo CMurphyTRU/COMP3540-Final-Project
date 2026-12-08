@@ -18,24 +18,19 @@
 
         .glasscard
         {
-            /* From https://css.glass */
             position: relative;
-            
             width: 50vw;
             height: auto;
-
+            box-sizing: border-box;
             top: auto;
             margin: 20px 20px;
             flex-shrink: 0;
-            
-            
-            background: rgba(255, 255, 255, 0);
-            border-radius: 16px;
-            
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 1);
-            
-            backdrop-filter: blur(13.6px);
-            -webkit-backdrop-filter: blur(13.6px);
+            background-color: #2a2a2a;
+            border-radius: 15px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.63);
+            display: flex;
+            flex-direction: column;
+            padding: 0 30px 20px;
         }
 
         .scroll-container {

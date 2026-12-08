@@ -2,14 +2,14 @@
 <html>
     <head>
         <title>Gallery Page</title>
-
+        
         <?php require_once __DIR__ . '/../miscellaneous/navigation-bar.php'; ?>
         <style>
             html
             {
                 /*https://www.w3schools.com/cssref/pr_background-attachment.php*/
                 /*background-attachment: scroll|fixed|local|initial|inherit;*/
-                background: #3C1518 center / cover no-repeat fixed;
+                background-color: rgb(90, 21, 24);
                 scrollbar-width: none;
             }
 
@@ -50,6 +50,7 @@
                 min-height: 100vh;
                 display: flex;
                 flex-direction: column;
+                
             }
             
             .filter-bar
@@ -106,21 +107,22 @@
                 background: linear-gradient(to top, #69140E 0%, transparent 15%);
             }
 
-            .store-grid 
+            .store-grid
             {
                 display: flex;
                 flex-wrap: wrap;
+                justify-content: center;
+                align-content: flex-start;
                 gap: 24px;
-                max-width: 1200px;
                 margin: 0 auto;
                 flex: 1;
-                align-content: flex-start;
+                width: 80%;
             }
 
             .game-card
             {
                 flex: 1 1 250px;
-                max-width: 280px;
+                max-width: 300px;
                 align-self: flex-start;
                 background-color: #1e1e1e;
                 border-radius: 8px;
@@ -130,6 +132,7 @@
                 cursor: pointer;
                 text-decoration: none;
                 font-family: Arial, Helvetica, sans-serif;
+                margin: 0;
             }
 
             .game-card:hover
@@ -237,6 +240,8 @@
         <button id="scroll-down" class="scroll-arrow">↓</button>
 
         <script>
+
+            
             var scrollContainer = document.querySelector(".scroll-container");
 
             if (!scrollContainer)
@@ -321,6 +326,35 @@
             });
 
             updateScrollButtons();
+
+            const filterButtons = document.querySelectorAll(".filter-button");
+            const gameCards = document.querySelectorAll(".game-card");
+
+            filterButtons.forEach(function(button) {
+                button.addEventListener("click", function() {
+                    const selectedGenre = button.dataset.filter;
+
+                    filterButtons.forEach(function(btn) {
+                        btn.classList.remove("active");
+                    });
+
+                    button.classList.add("active");
+
+                    gameCards.forEach(function(card) {
+                        if (selectedGenre === "all" || selectedGenre === card.dataset.category)
+                        {
+                            card.style.display = "";
+                        }
+                        else
+                        {
+                            card.style.display = "none";
+                        }
+                    });
+
+                    updateScrollButtons();
+                });
+            });
+            
         </script>
     </body>
 </html>

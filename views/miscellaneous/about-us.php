@@ -11,8 +11,9 @@
       <style>
 
       body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #3C1518 center / cover no-repeat fixed;
+            font-size: 36px;
+            color: #F2F3AE; 
+            background-color: rgb(90, 21, 24);
         }
 
         .scroll-arrow 
@@ -77,26 +78,34 @@
 
         .glasscard
         {
-            /* From https://css.glass */
             position: relative;
             width: 80%;
             height: auto;
             box-sizing: border-box;
-
             margin: 20px auto;
             flex-shrink: 0;
+            background-color: #2a2a2a;
+            border-radius: 15px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.63);
+            display: flex;
+            flex-direction: column;
+            padding: 0 30px 20px;
+        }
 
-            background: rgba(255, 255, 255, 0);
-            border-radius: 16px;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 1);
+        .glasscard h2 {
+            font-family: Georgia, serif;
+            color:#D58936;
+        }
 
-            backdrop-filter: blur(13.6px);
-            -webkit-backdrop-filter: blur(13.6px);
+        .glasscard h1 {
+            font-family: Georgia, serif;
+            color:#D58936;
         }
 
         #aboutusParagraph {
           margin: 30px 30px;
           font-size: 20px;
+          font-family: Arial, Helvetica, sans-serif;
           color: #F2F3AE;
       }
 
@@ -140,11 +149,16 @@
                 Whether you're a casual player or a dedicated gaming enthusiast, Cartridge Kings is your destination for digital PC games.
 
                 <b>Browse. Buy. Play. Rule the Game.</b>
+                
             </div>
+            
         </div>
+        <?php require_once __DIR__ . '/../miscellaneous/footer.php'; ?>
       </div>
-    <button id="scroll-up" class="scroll-arrow">↑</button>
-    <button id="scroll-down" class="scroll-arrow">↓</button>
+    
+    
+
+    
 
     <script>
         var scrollContainer = document.querySelector(".scroll-container");

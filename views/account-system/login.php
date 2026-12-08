@@ -40,24 +40,19 @@
 
         .glasscard
         {
-            /* From https://css.glass */
             position: relative;
-            
             width: 50vw;
             height: auto;
-
+            box-sizing: border-box;
             top: auto;
             margin: 10px 0;
             flex-shrink: 0;
-            
-            
-            background: rgba(255, 255, 255, 0);
-            border-radius: 16px;
-            
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 1);
-            
-            backdrop-filter: blur(13.6px);
-            -webkit-backdrop-filter: blur(13.6px);
+            background-color: #2a2a2a;
+            border-radius: 15px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.63);
+            display: flex;
+            flex-direction: column;
+            padding: 0 30px 20px;
         }
 
         .sunken-box {
@@ -213,13 +208,18 @@
             cursor: pointer;
         }
 
-        .guest-button 
-        {
+        .forgotAndGuestContainer {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            
+            justify-content: space-between;
+        }
+
+        .forgotPasswordButton {
             display: flex;
             align-items: center;
-            justify-content: center;
-
-            background: #3C1518;
+            
             color: #F2F3AE;
             text-decoration: none;
             text-transform: uppercase;
@@ -229,17 +229,43 @@
 
             border-radius: 8px;
             height: 60px;
-            width: 100%;
-            margin-top: 20px;
+            width: 30%;
+            margin-top: 10px;
 
             box-sizing: border-box;
             cursor: pointer;
         }
 
-        .guest-button:hover 
-        {
-            background: #69140E;
+        .forgotPasswordButton:hover {
+            opacity: 80%;
         }
+
+        .guest-button 
+        {
+            display: flex;
+            align-items: center;
+            
+            color: #F2F3AE;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 20px;
+            font-family: Georgia, serif;
+
+            border-radius: 8px;
+            height: 60px;
+            
+            margin-top: 10px;
+
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
+        .guest-button:hover {
+            opacity: 80%;
+        }
+
+        
       </style>
       
       <div class="scroll-container">
@@ -272,7 +298,12 @@
                         <?php if (!empty($error)) {echo "<p>" . htmlspecialchars($error) . "</p>"; } ?>
 
                         <button type="submit" class="login-button">Log In</button>
-                        <a href="index.php?controller=Product&cmd=browse-products" class="guest-button">Continue as Guest</a>
+                        <div class="forgotAndGuestContainer">
+                            <a href="index.php?controller=Auth&cmd=ForgotPassword" class="forgotPasswordButton">Forgot password?</a>
+                            <a href="index.php?controller=Product&cmd=browse-products" class="guest-button">Continue as Guest</a>
+                            
+                        </div>
+                        
                         <h2 id="signupPrompt">Don't have an account? <a href="index.php?controller=Auth&cmd=SignUp">Sign up</a></h2>
                     </form>
                 </div>

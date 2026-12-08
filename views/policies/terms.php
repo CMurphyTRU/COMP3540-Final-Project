@@ -22,10 +22,9 @@
 
             body 
             {
-                font-family: Arial, Helvetica, sans-serif;
-                background-image: url('../public/images/bg-10-crowns.svg');
-                background-repeat: no-repeat;
-                background-size: cover;
+                font-size: 36px;
+                color: #F2F3AE; 
+                background-color: rgb(90, 21, 24);
             }
 
             .scroll-arrow 
@@ -78,26 +77,34 @@
 
             .glasscard
             {
-                /* From https://css.glass */
                 position: relative;
                 width: 80%;
                 height: auto;
                 box-sizing: border-box;
-
                 margin: 20px auto;
                 flex-shrink: 0;
+                background-color: #2a2a2a;
+                border-radius: 15px;
+                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.63);
+                display: flex;
+                flex-direction: column;
+                padding: 0 30px 20px;
+            }
 
-                background: rgba(255, 255, 255, 0);
-                border-radius: 16px;
-                box-shadow: 0 4px 30px rgba(0, 0, 0, 1);
+            .glasscard h2 {
+            font-family: Georgia, serif;
+            color:#D58936;
+            }
 
-                backdrop-filter: blur(13.6px);
-                -webkit-backdrop-filter: blur(13.6px);
+            .glasscard h1 {
+                font-family: Georgia, serif;
+                color:#D58936;
             }
             
             .termsAndConditions {
                 margin: 30px 30px;
                 font-size: 20px;
+                font-family: Arial, Helvetica, sans-serif;
                 color: #F2F3AE;
             }
         </style>
@@ -270,6 +277,7 @@
                     <b>Cartridge Kings — Browse. Buy. Play. Rule the Game.</b>
                 </div>
             </div>
+            <?php require_once __DIR__ . '/../miscellaneous/footer.php'; ?>
         </div>
         <button id="scroll-up" class="scroll-arrow">↑</button>
             <button id="scroll-down" class="scroll-arrow">↓</button>

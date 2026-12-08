@@ -9,9 +9,8 @@
 
     <style>
         body {
-            background-image: url('/COMP3540-Final-Project/public/images/bg-10-crowns.svg');
-            background-repeat: no-repeat;
-            background-size: cover;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #3C1518 center / cover no-repeat fixed;
         }
 
         html 
@@ -68,24 +67,21 @@
 
         .glasscard
         {
-            /* From https://css.glass */
             position: relative;
-
             width: 80%;
             height: auto;
-
-            margin: 20px 0;
+            box-sizing: border-box;
+            margin: 20px auto;
             flex-shrink: 0;
-
-            background: rgba(255, 255, 255, 0);
-
-            border-radius: 16px;
-
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 1);
-
-            backdrop-filter: blur(13.6px);
-            -webkit-backdrop-filter: blur(13.6px);
+            background-color: #2a2a2a;
+            border-radius: 15px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.63);
+            display: flex;
+            flex-direction: column;
+            padding: 0 30px 20px;
         }
+
+        
 
         .gameKeyContainer {
             display: flex;
@@ -104,20 +100,22 @@
             flex: 1;
             min-width: 0;
         }
+        
 
         .gameKeyContainer label {
-            font-size: 26px;
-            font-weight: bold;
-            color: #D58936;
-            margin-bottom: 10px;
+            font-size: 36px;
+            color: #F2F3AE; 
+            font-family: Georgia, serif;
+            margin-bottom: 20px;
+        
         }
 
         .gameKeyContainer input {
             width: 100%;
             box-sizing: border-box;
             height: 80px;
-            font-size: 30px;
-            padding-left: 10px;
+            font-size: 40px;
+            padding-left: 5px;
 
             background: rgba(255, 255, 255, 0.4);
             color: #3C1518;
@@ -126,6 +124,13 @@
             border-radius: 12px;
 
             outline: none;
+
+            transition: all 0.25s ease;
+        }
+
+        .gameKeyContainer input:hover {
+            background: rgba(255, 255, 255, 0.55);
+            border-color: #a44200;
         }
 
         .gameKeyContainer input:focus {
@@ -135,11 +140,16 @@
             box-shadow: 0 0 0 4px rgba(164, 66, 0, 0.15);
         }
 
+        .gameKeyContainer input::placeholder {
+            color: rgba(60, 21, 24, 0.55);
+            font-size: 40px;
+        }
+
         .viewButton {
             display: flex;
             align-items: center;
-
-            margin-top: 40px;
+            margin-top: 60px;
+            
         }
 
         .showKey

@@ -93,6 +93,129 @@
             header("Location: index.php?controller=Product&cmd=browse-products");
             exit;
 
+        case "ForgotPassword":
+            include '../views/account-system/forgot-password.php';
+            break;
+
+        case "RequestPasswordReset":
+            if ($_SERVER["REQUEST_METHOD"] !== "POST")
+            {
+                http_response_code(405);
+                exit;
+            }
+
+            $email = $_POST["email"] ?? "";
+
+            if (!is_string($email))
+            {
+                http_response_code(400);
+                exit;
+            }
+
+            $email = trim($email);
+
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL))
+            {
+                $error = "enter a valid email address";
+            }
+            else
+            {
+                $token = createPasswordReset($conn, $email);
+
+                if ($token !== null)
+                {
+                    $resetLink = "http://localhost:8080/ChrisMurphy/COMP3540-Final-Project/COMP3540-Final-Project/public/index.php" . "?controller=Auth&cmd=ResetPassword&token=" . $token;
+
+                    $message = "To: " . $email . PHP_EOL;
+                    $message .= "Subject: Reset your password" . PHP_EOL;
+                    $message .= PHP_EOL;
+                    $message .= "Click the following link to reset your password:";
+                    $message .= PHP_EOL . $resetLink . PHP_EOL;
+                    $message .= "This link expires in 30 minutes.";
+
+                    $written = file_put_contents("../public/reset-emails/password-reset.txt", $message, LOCK_EX);
+
+                    if ($written === false)
+                    {
+                        error_log("Unable to write password reset email");
+                    }
+                }
+
+                $success = "if an account exists with that email, a password reset link has been generated";
+            }
+
+            include "../views/account-system/forgot-password.php";
+            break;
+
+        case "ResetPassword":
+            $token = $_GET["token"] ?? "";
+
+            if (!is_string($token) || !validateResetToken($conn, $token))
+            {
+                $error = "invalid password reset link";
+                $validToken = false;
+            }
+            else
+            {
+                $validToken = true;
+            }
+
+            include "../views/account-system/reset-password.php";
+            break;
+
+        case "ResetPasswordAttempt":
+            if ($_SERVER["REQUEST_METHOD"] !== "POST")
+            {
+                http_response_code(405);
+                exit;
+            }
+
+            $token = $_POST["token"] ?? "";
+            $newPassword = $_POST["new_password"] ?? "";
+            $confirmPassword = $_POST["confirm_password"] ?? "";
+
+            if (!is_string($token) || !is_string($newPassword) || !is_string($confirmPassword))
+            {
+                http_response_code(400);
+                exit;
+            }
+
+            $validToken = validateResetToken($conn, $token);
+
+            if (!$validToken)
+            {
+                $error = "invalid or expired password reset link";
+            }
+            else if (strlen($newPassword) < 8 || strlen($newPassword) > 128)
+            {
+                $error = "password must be between 8 and 128 characters";
+            }
+            else if ($newPassword !== $confirmPassword)
+            {
+                $error = "passwords do not match";
+            }
+            else
+            {
+                $success = resetUserPassword($conn, $token, $newPassword);
+
+                if ($success)
+                {
+                    $_SESSION["login_success"] = "password successfully reset";
+
+                    header("Location: index.php?controller=Auth&cmd=Login");
+                    exit;
+                }
+                else
+                {
+                    $error = "unable to reset password";
+                    $validToken = validateResetToken($conn, $token);
+                }
+            }
+
+            include "../views/account-system/reset-password.php";
+            break;
+
+
         default:
             http_response_code(404);
             echo "Page Not Found.";

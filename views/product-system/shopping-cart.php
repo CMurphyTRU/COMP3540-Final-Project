@@ -26,7 +26,7 @@
     <style>
         body {
             font-family: Arial, Helvetica, sans-serif;
-            background: #3C1518 center / cover no-repeat fixed;
+            background-color: rgb(90, 21, 24);
         }
 
         .scroll-arrow 
@@ -91,21 +91,18 @@
 
         .glasscard
         {
-            /* From https://css.glass */
             position: relative;
             width: 80%;
             height: auto;
             box-sizing: border-box;
-
             margin: 20px auto;
             flex-shrink: 0;
-
-            background: rgba(255, 255, 255, 0);
-            border-radius: 16px;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 1);
-
-            backdrop-filter: blur(13.6px);
-            -webkit-backdrop-filter: blur(13.6px);
+            background-color: #2a2a2a;
+            border-radius: 15px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.63);
+            display: flex;
+            flex-direction: column;
+            padding: 0 30px 20px;
         }
 
         .sunken-box {
@@ -121,7 +118,8 @@
         .shoppingCartContainer h1 {
             font-size: 40px;
             margin: 25px;
-            color: #A44200;
+            color: #F2F3AE;
+            font-family: Georgia, serif;
         }
 
         .shoppingCartContainer hr {
@@ -235,7 +233,7 @@
             height: 60px;
             box-shadow: 0 8px 1px #A44200;
             border: none;
-            width: 10%;
+            
             margin-bottom: 50px;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             cursor: pointer;  

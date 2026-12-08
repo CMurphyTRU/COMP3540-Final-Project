@@ -43,28 +43,3 @@ function savePaymentInformation($conn, $userId) {
 
     return $paymentId;
 }
-
-function getPaymentMethods($conn, $userId)
-{
-    $sql = "SELECT payment_id,
-                   card_type,
-                   card_last_four,
-                   expiry_month,
-                   expiry_year
-            FROM payment_information
-            WHERE user_id = ?";
-
-    $stmt = $conn->prepare($sql);
-
-    $stmt->bind_param("i", $userId);
-
-    $stmt->execute();
-
-    $result = $stmt->get_result();
-
-    $payments = $result->fetch_all(MYSQLI_ASSOC);
-
-    $stmt->close();
-
-    return $payments;
-}

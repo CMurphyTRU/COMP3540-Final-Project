@@ -1,6 +1,6 @@
 <a href="index.php?controller=Product&cmd=GameInfo&id=<?php echo (int)$game['game_id']; ?>"
    class="game-card"
-   data-category="<?= htmlspecialchars(strtolower($game['genre'] ?? '')) ?>">
+   data-category="<?= htmlspecialchars(strtolower(trim($game['genre'] ?? ''))) ?>">
 
     <div class="image-container">
 

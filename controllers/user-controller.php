@@ -39,77 +39,78 @@
             break;
         
         case "UpdateProfile":
+            
             if ($_SERVER["REQUEST_METHOD"] !== "POST")
             {
                 http_response_code(405);
                 exit;
             }
 
-            $csrf_token = $_POST["csrf_token"] ?? "";
-
-            if (!is_string($csrf_token) || empty($_SESSION["csrf_token"]) || !hash_equals($_SESSION["csrf_token"], $csrf_token))
-            {
-                http_response_code(403);
-                exit("Invalid request.");
-            }
-
             $username = $_POST["username"] ?? "";
-            $current_password = $_POST["current_password"] ?? "";
+            $email = $_POST["email"] ?? "";
+            $currentPassword = $_POST["current_password"] ?? "";
 
-            if (!is_string($username) || !is_string($current_password))
+            if (!is_string($username) || !is_string($email) || !is_string($currentPassword))
             {
                 http_response_code(400);
-                exit("Invalid input.");
+                exit("invalid input");
             }
 
             $username = trim($username);
+            $email = trim($email);
 
             if ($username === "" || mb_strlen($username) > 110 || strpos($username, "@") !== false)
             {
-                $_SESSION["profile_error"] = "Invalid username";
+                $_SESSION["profile_error"] = "username is invalid";
             }
-
-            else if (!verifyCurrentPassword($conn, $user_id, $current_password))
+            else if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 255)
             {
-                $_SESSION["profile_error"] = "Incorrect current password.";
+                $_SESSION["profile_error"] = "email address is invalid";
             }
-
+            else if (!verifyCurrentPassword($conn, $user_id, $currentPassword))
+            {
+                $_SESSION["profile_error"] = "current password is incorrect";
+            }
             else
             {
                 $user = findUserAccount($conn, $user_id);
 
                 if ($username !== $user["username"] && usernameExists($conn, $username))
                 {
-                    $_SESSION["profile_error"] = "That username is already taken";
+                    $_SESSION["profile_error"] = "username is taken";
+                }
+                else if (strcasecmp($email, $user["email"]) !== 0 && emailExists($conn, $email))
+                {
+                    $_SESSION["profile_error"] = "email is already in use";
                 }
                 else
                 {
                     try
                     {
-                        $success = updateUserProfile($conn, $user_id, $username);
+                        $success = updateUserProfile($conn, $user_id, $username, $email);
 
                         if ($success)
                         {
                             $_SESSION["username"] = $username;
 
-                            $_SESSION["profile_success"] = "Profile updated successfully";
+                            $_SESSION["profile_success"] = "profile successfully updated";
                         }
                         else
                         {
-                            $_SESSION["profile_error"] = "Unable to update your profile";
+                            $_SESSION["profile_error"] = "unable to update profile";
                         }
                     }
-                    catch(mysqli_sql_exception $e)
+                    catch (mysqli_sql_exception $e)
                     {
                         if ($e->getCode() === 1062)
                         {
-                            $_SESSION["profile_error"] = "That username is already taken";
+                            $_SESSION["profile_error"] = "username or email is already in use";
                         }
                         else
                         {
                             error_log($e->getMessage());
 
-                            $_SESSION["profile_error"] = "Unable to update your profile";
+                            $_SESSION["profile_error"] = "unable to update profile";
                         }
                     }
                 }
@@ -126,13 +127,6 @@
                 exit;
             }
 
-            $csrf_token = $_POST["csrf_token"] ?? "";
-
-            if (!is_string($csrf_token) || empty($_SESSION["csrf_token"]) || !hash_equals($_SESSION["csrf_token"], $csrf_token))
-            {
-                http_response_code(403);
-                exit("Invalid request.");
-            }
 
             $file = $_FILES["profile_image"] ?? null;
 
@@ -253,6 +247,74 @@
 
             readfile($filepath);
             exit;
+
+        case "ChangePassword":
+            if ($_SERVER["REQUEST_METHOD"] !== "POST")
+            {
+                http_response_code(405);
+                exit;
+            }
+
+            $currentPassword = $_POST["current_password"] ?? "";
+            $newPassword = $_POST["new_password"] ?? "";
+            $confirmPassword = $_POST["confirm_password"] ?? "";
+
+            if (!is_string($currentPassword) || !is_string($newPassword) || !is_string($confirmPassword))
+            {
+                http_response_code(400);
+                exit("Invalid input.");
+            }
+
+            if ($currentPassword === "" || $newPassword === "" || $confirmPassword === "")
+            {
+                $_SESSION["profile_error"] = "Please fill in all fields";
+            }
+            else if (!verifyCurrentPassword($conn, $user_id, $currentPassword))
+            {
+                $_SESSION["profile_error"] = "Current password is incorrect";
+            }
+            else if (strlen($newPassword) < 8 || strlen($newPassword) > 128)
+            {
+                $_SESSION["profile_error"] = "Password must be between 8 and 128 characters";
+            }
+            else if ($newPassword !== $confirmPassword)
+            {
+                $_SESSION["profile_error"] = "passwords do not match";
+            }
+            else if ($currentPassword === $newPassword)
+            {
+                $_SESSION["profile_error"] = "new password cannot be the same as the old password";
+            }
+            else
+            {
+                try
+                {
+                    $success = changePassword($conn, $user_id, $newPassword);
+
+                    if ($success)
+                    {
+                        session_regenerate_id(true);
+
+                        $_SESSION["profile_success"] = "password changed successfully";
+                    }
+                    else
+                    {
+                        $_SESSION["profile_error"] = "unable to change password";
+                    }
+                }
+                catch (mysqli_sql_exception $e)
+                {
+                    error_log($e->getMessage());
+
+                    $_SESSION["profile_error"] = "unable to change password";
+                }
+            }
+
+            header("Location: index.php?controller=User&cmd=Account");
+            exit;
+                
+
+
 
         default:
             http_response_code(404);

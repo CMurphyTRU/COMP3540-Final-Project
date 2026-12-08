@@ -11,7 +11,7 @@
       <style>
         body {
             font-family: Arial, Helvetica, sans-serif;
-            background: #3C1518 center / cover no-repeat fixed;
+            background-color: rgb(90, 21, 24);
         }
 
         html 
@@ -70,24 +70,35 @@
 
         .glasscard
         {
-            /* From https://css.glass */
             position: relative;
-            
             width: 80%;
             height: auto;
-
+            box-sizing: border-box;
             top: auto;
             margin: 20px 0;
             flex-shrink: 0;
-            
-            
-            background: rgba(255, 255, 255, 0);
-            border-radius: 16px;
-            
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 1);
-            
-            backdrop-filter: blur(13.6px);
-            -webkit-backdrop-filter: blur(13.6px);
+            background-color: #2a2a2a;
+            border-radius: 15px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.63);
+            display: flex;
+            flex-direction: column;
+            padding: 0 30px 20px;
+        }
+
+        .dialogGlasscard {
+            position: relative;
+            width: 90%;
+            height: auto;
+            box-sizing: border-box;
+            top: auto;
+            margin: 30px auto;
+            flex-shrink: 0;
+            background-color: #2a2a2a;
+            border-radius: 15px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.63);
+            display: flex;
+            flex-direction: column;
+            padding: 0 30px 20px;
         }
 
         .profilePicture {
@@ -115,7 +126,8 @@
         .userInformation h1 {
             font-size: clamp(28px, 3vw, 48px);
             margin: 0 0 15px 0;
-            color: #A44200;
+            color:#F2F3AE;
+            font-family: Georgia, serif;
             
         }
 
@@ -180,6 +192,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
+            margin: 20px;
         }
 
         .purchase-info h2 {
@@ -263,11 +276,14 @@
 
         .RPHeader h1 {
             margin: 0;
+            font-family: Georgia, serif;
+            color:#F2F3AE;
         }
 
         .RPHeader a {
             text-decoration: none;
-            color:#A44200;
+            color:#F2F3AE;
+            font-family: Georgia, serif;
         }
 
         .RPHeader a:hover {
@@ -317,7 +333,8 @@
             box-shadow: 0 2px 1px #A44200;
         }
 
-        /* Edit profile popup */
+        /*Edit Profile Popup */
+        /*-------------------------------------------------*/
 
         #editProfileModal {
             width: 750px;
@@ -343,7 +360,6 @@
             backdrop-filter: blur(6px);
         }
 
-        /* Popup header */
 
         .edit-profile-header {
             display: flex;
@@ -372,7 +388,6 @@
             color: #D58936;
         }
 
-        /* Scrollable popup content */
 
         .edit-profile-content {
             padding: 25px;
@@ -383,7 +398,6 @@
             scrollbar-color: #D58936 #3C1518;
         }
 
-        /* Individual settings sections */
 
         .edit-profile-section {
             background: rgba(255, 255, 255, 0.05);
@@ -405,8 +419,6 @@
             line-height: 1.5;
         }
 
-        /* Profile image */
-
         .edit-profile-picture {
             display: flex;
             align-items: center;
@@ -426,8 +438,6 @@
             flex: 1;
             min-width: 0;
         }
-
-        /* Form inputs */
 
         .edit-profile-field {
             display: flex;
@@ -461,11 +471,10 @@
             color: #bba9a9;
         }
 
-        /* Save buttons */
-
         .profile-save-button {
             width: 100%;
             padding: 12px;
+            margin-top: 20px;
             background: #D58936;
             color: #F2F3AE;
             border: none;
@@ -489,8 +498,6 @@
             transform: translateY(4px);
             box-shadow: 0 1px 1px #A44200;
         }
-
-        /* Popup footer */
 
         .edit-profile-footer {
             padding: 15px 30px;
@@ -550,6 +557,12 @@
             padding: 15px;
             border-radius: 8px;
             margin-bottom: 20px;
+        }
+
+        .gameInfo {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
         }
       </style>
       
@@ -779,16 +792,7 @@
             profileImagePreview.src = originalProfileImage;
         });
 
-        editProfileModal.querySelectorAll("form").foreach(function(form) {
-            if (form.id !== "accountInformationForm" && form.id !== "profileImageForm")
-            {
-                form.addEventListener("submit", function(event) {
-                    event.preventDefault();
-
-                    alert("not implemented yet");
-                });
-            }
-        });
+        
     </script>
 
     <?php if (!empty($profile_error) || !empty($profile_success)): ?>

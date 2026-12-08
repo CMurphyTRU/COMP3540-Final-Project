@@ -28,7 +28,7 @@
 
     <?php endif; ?>
 
-        <div class="edit-profile-section">
+        <div class="dialogGlasscard">
             <h2>Profile Picture</h2>
 
             <form id="profileImageForm"
@@ -36,7 +36,6 @@
                   enctype="multipart/form-data"
                   action="index.php?controller=User&cmd=UpdateProfileImage">
 
-                  <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
                 
                   <div class="edit-profile-picture">
                     <img id="profileImagePreview" src="<?= !empty($user['profile_image']) ? 'index.php?controller=User&cmd=ProfileImage' : '../public/images/profile-images/pfp.webp' ?>" alt="Profile picture preview">
@@ -65,7 +64,7 @@
             </form>
         </div>
 
-        <div class="edit-profile-section">
+        <div class="dialogGlasscard">
 
             <h2>Account Information</h2>
 
@@ -73,9 +72,6 @@
                 method="POST"
                 action="index.php?controller=User&cmd=UpdateProfile">
 
-                <input type="hidden"
-                    name="csrf_token"
-                    value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
 
                 <div class="edit-profile-field">
 
@@ -99,7 +95,7 @@
                         name="email"
                         maxlength="255"
                         value="<?= htmlspecialchars($user['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
-                        readonly>
+                        required>
 
                 </div>
 
@@ -125,7 +121,7 @@
 
         </div>
 
-        <div class="edit-profile-section">
+        <div class="dialogGlasscard">
             <h2>Change Password</h2>
 
             <form id="changePasswordForm"

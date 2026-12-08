@@ -10,9 +10,9 @@
   <body>
       <style>
         body {
-            background-image: url('/COMP3540-Final-Project/public/images/bg-10-crowns.svg');
-            background-repeat: no-repeat;
-            background-size: cover;
+            font-size: 36px;
+            color: #F2F3AE; 
+            background-color: rgb(90, 21, 24);
         }
 
         html 
@@ -48,21 +48,18 @@
 
         .glasscard
         {
-            /* From https://css.glass */
             position: relative;
             width: 80%;
             height: auto;
             box-sizing: border-box;
-
             margin: 20px auto;
             flex-shrink: 0;
-
-            background: rgba(255, 255, 255, 0);
-            border-radius: 16px;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 1);
-
-            backdrop-filter: blur(13.6px);
-            -webkit-backdrop-filter: blur(13.6px);
+            background-color: #2a2a2a;
+            border-radius: 15px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.63);
+            display: flex;
+            flex-direction: column;
+            padding: 0 30px 20px;
         }
 
         .sunken-box {
@@ -83,7 +80,7 @@
 
         .recentPurchases h1 {
             font-size: 48px;
-            color: #A44200;
+            color: #F2F3AE;
             margin: 0 0 20px 0;
             padding-bottom: 12px;
             
@@ -92,12 +89,20 @@
         .purchase-card {
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            flex-direction: row;
             gap: 25px;
             background: rgba(255, 255, 255, 0.15);
             border-radius: 10px;
             padding: 15px;
             margin-bottom: 15px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .gameInfo {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
         }
 
         .purchase-card img {
@@ -111,6 +116,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
+            margin: 20px;
         }
 
         .purchase-info h2 {
@@ -148,10 +154,6 @@
         }
 
         .viewCodeButton {
-            margin-left: auto;
-        }
-
-        .viewCodeButton button {
             background: #D58936;
             color: #F2F3AE; 
             text-transform: uppercase;
@@ -161,20 +163,32 @@
             height: 60px;
             box-shadow: 0 8px 1px #A44200;
             border: none;
-            width: 100%;
             margin-bottom: 5px;
+            
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             cursor: pointer;  
             font-family: Georgia, serif;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            box-sizing: border-box; /* https://www.w3schools.com/css/css3_box-sizing.asp */
+            padding: 10px;
         }
 
-        .viewCodeButton button:hover
+        .viewCodeButton a {
+            text-decoration: none;
+            color:#F2F3AE;
+        }
+
+        
+
+        .viewCodeButton:hover
         {
             transform: translateY(-2px);
             box-shadow: 0 10px 1px #A44200;
         }
 
-        .viewCodeButton button:active
+        .viewCodeButton:active
         {
             transform: translateY(6px);
             box-shadow: 0 2px 1px #A44200;
@@ -214,8 +228,9 @@
                 </div>
             </div>
         </div>
+        <?php require_once __DIR__ . '/../miscellaneous/footer.php'; ?>
       </div>
-      <?php require_once __DIR__ . '/../miscellaneous/footer.php'; ?>
+      
       <button id="scroll-up" class="scroll-arrow">↑</button>
     <button id="scroll-down" class="scroll-arrow">↓</button>
 

@@ -26,26 +26,7 @@
     }
 
 
-    function restoreCheckoutKeys(mysqli $conn, array $key_ids, int $user_id)
-    {
-        if (empty($key_ids))
-            return;
-
-        $stmt = mysqli_prepare($conn, "UPDATE game_keys SET sold_to_user_id = NULL WHERE key_id = ? AND sold_to_user_id = ?");
-
-        if (!$stmt)
-            return;
-
-        foreach ($key_ids as $key_id)
-        {
-            $key_id = (int)$key_id;
-
-            mysqli_stmt_bind_param($stmt, "ii", $key_id, $user_id);
-            mysqli_stmt_execute($stmt);
-        }
-
-        mysqli_stmt_close($stmt);
-    }
+    
 
 
     //this will grab the users shopping cart
@@ -56,193 +37,207 @@
     //and returns payment infomation for order
     function completeCheckout(mysqli $conn, int $user_id)
     {
-        $shoppingCart = findUserShoppingCart($conn, $user_id);
 
-        if (empty($shoppingCart))
+        mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+        mysqli_begin_transaction($conn);
+
+        try
         {
-            return [
-                "success" => false,
-                "message" => "Your shopping cart is empty."
-            ];
-        }
+            $stmt = mysqli_prepare($conn, "SELECT user_id FROM login
+                                           WHERE user_id = ? FOR UPDATE");
 
-        $subtotal = 0;
-
-        foreach ($shoppingCart as $item)
-        {
-            $subtotal += (float)$item["price"];
-        }
-
-        $subtotal = round($subtotal, 2);
-        $gst = round($subtotal * 0.05, 2);
-        $pst = round($subtotal * 0.07, 2);
-        $taxes = $gst + $pst;
-        $total = $subtotal + $taxes;
-
-        $itemsToPurchase = [];
-
-        foreach ($shoppingCart as $item)
-        {
-            $game_id = (int)$item["game_id"];
-
-            $stmt = mysqli_prepare($conn, "SELECT key_id FROM game_keys WHERE game_id = ? AND sold_to_user_id IS NULL LIMIT 1");
-
-            if (!$stmt)
-            {
-                return [
-                    "success" => false,
-                    "message" => "Could not check game key availability."
-                ];
-            }
-
-            mysqli_stmt_bind_param($stmt, "i", $game_id);
+            mysqli_stmt_bind_param($stmt, "i", $user_id);
             mysqli_stmt_execute($stmt);
-            $result = mysqli_stmt_get_result($stmt);
-            $keyData = mysqli_fetch_assoc($result);
+
+            $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
             mysqli_stmt_close($stmt);
 
-            if (!$keyData)
+            if (!$user)
             {
+                throw new RuntimeException("Invalid User.");
+            }
+
+            $shoppingCart = findUserShoppingCart($conn, $user_id);
+
+            if (empty($shoppingCart))
+            {
+                mysqli_rollback($conn);
+
                 return [
                     "success" => false,
-                    "sold_out" => true,
-                    "cart_item_id" => $item["cart_item_id"],
-                    "message" => "Sorry, all keys for " . $item["game_name"] . " have been purchased."
+                    "message" => "Your shopping cart is empty."
                 ];
             }
 
-            $item["key_id"] = $keyData["key_id"];
-            $itemsToPurchase[] = $item;
-        }
+            $subtotal = 0;
 
-        $stmt = mysqli_prepare($conn, "UPDATE game_keys SET sold_to_user_id = ? WHERE key_id = ? AND sold_to_user_id IS NULL");
-
-        if (!$stmt)
-        {
-            return [
-                "success" => false,
-                "message" => "Could not assign game keys."
-            ];
-        }
-
-        $assignedKeys = [];
-
-        foreach ($itemsToPurchase as $index => $item)
-        {
-            $game_id = (int)$item["game_id"];
-            $key_id = (int)$item["key_id"];
-            $keyAssigned = false;
-
-            while (!$keyAssigned)
+            foreach ($shoppingCart as $item)
             {
-                mysqli_stmt_bind_param($stmt, "ii", $user_id, $key_id);
+                $subtotal += (float)$item["price"];
+            }
 
-                if (!mysqli_stmt_execute($stmt))
+            $subtotal = round($subtotal, 2);
+            $gst = round($subtotal * 0.05, 2);
+            $pst = round($subtotal * 0.07, 2);
+            $taxes = $gst + $pst;
+            $total = round($subtotal + $taxes, 2);
+
+            $stmt = mysqli_prepare($conn,
+            "INSERT INTO orders
+                (user_id, subtotal, gst, pst, total, status)
+            VALUES (?, ?, ?, ?, ?, 'paid')");
+            mysqli_stmt_bind_param(
+                $stmt,
+                "idddd",
+                $user_id,
+                $subtotal,
+                $gst,
+                $pst,
+                $total
+            );
+
+            mysqli_stmt_execute($stmt);
+
+            $order_id = mysqli_insert_id($conn);
+
+            mysqli_stmt_close($stmt);
+
+            $itemsToPurchase = [];
+
+            foreach ($shoppingCart as $item)
+            {
+                $game_id = (int)$item["game_id"];
+                $price = (float)$item["price"];
+
+                $stmt = mysqli_prepare($conn,
+                    "SELECT key_id FROM game_keys
+                    WHERE game_id = ?
+                    AND sold_to_user_id IS NULL
+                    ORDER BY key_id ASC
+                    LIMIT 1 FOR UPDATE");
+
+                mysqli_stmt_bind_param($stmt, "i", $game_id);
+                mysqli_stmt_execute($stmt);
+
+                $result = mysqli_stmt_get_result($stmt);
+                $keyData = mysqli_fetch_assoc($result);
+
+                mysqli_stmt_close($stmt);
+
+                if (!$keyData)
                 {
-                    mysqli_stmt_close($stmt);
-
-                    restoreCheckoutKeys($conn, $assignedKeys, $user_id);
+                    mysqli_rollback($conn);
 
                     return [
                         "success" => false,
-                        "message" => "Could not assign game keys."
+                        "sold_out" => true,
+                        "cart_item_id" => $item["cart_item_id"],
+                        "message" => "Sorry, all keys for " . $item["game_name"] . " have been purchased."
                     ];
                 }
 
-                if (mysqli_affected_rows($conn) == 1)
+                $key_id = (int)$keyData["key_id"];
+
+                $stmt = mysqli_prepare($conn,
+                    "UPDATE game_keys
+                    SET sold_to_user_id = ?, status = 'sold'
+                    WHERE key_id = ?
+                    AND sold_to_user_id IS NULL");
+
+                mysqli_stmt_bind_param(
+                    $stmt, "ii", $user_id, $key_id
+                );
+
+                mysqli_stmt_execute($stmt);
+
+                if (mysqli_stmt_affected_rows($stmt) !== 1)
                 {
-                    $assignedKeys[] = $key_id;
-                    $itemsToPurchase[$index]["key_id"] = $key_id;
-                    $keyAssigned = true;
+                    mysqli_stmt_close($stmt);
+
+                    throw new RuntimeException("Could not assign game key");
                 }
-                else
-                {
-                    $checkStmt = mysqli_prepare($conn, "SELECT key_id FROM game_keys WHERE game_id = ? AND sold_to_user_id IS NULL LIMIT 1");
 
-                    if (!$checkStmt)
-                    {
-                        mysqli_stmt_close($stmt);
+                mysqli_stmt_close($stmt);
 
-                        restoreCheckoutKeys($conn, $assignedKeys, $user_id);
+                $stmt = mysqli_prepare($conn,
+                    "INSERT INTO order_items
+                        (order_id, game_id, key_id, price)
+                    VALUES (?, ?, ?, ?)");
 
-                        return [
-                            "success" => false,
-                            "message" => "Could not check game key availability."
-                        ];
-                    }
+                mysqli_stmt_bind_param(
+                    $stmt,
+                    "iiid",
+                    $order_id,
+                    $game_id,
+                    $key_id,
+                    $price
+                );
 
-                    mysqli_stmt_bind_param($checkStmt, "i", $game_id);
-                    mysqli_stmt_execute($checkStmt);
-                    $result = mysqli_stmt_get_result($checkStmt);
-                    $nextKey = mysqli_fetch_assoc($result);
-                    mysqli_stmt_close($checkStmt);
+                mysqli_stmt_execute($stmt);
+                mysqli_stmt_close($stmt);
 
-                    if (!$nextKey)
-                    {
-                        mysqli_stmt_close($stmt);
-
-                        restoreCheckoutKeys($conn, $assignedKeys, $user_id);
-
-                        return [
-                            "success" => false,
-                            "sold_out" => true,
-                            "cart_item_id" => $item["cart_item_id"],
-                            "message" => "Sorry, all keys for " . $item["game_name"] . " have been purchased."
-                        ];
-                    }
-
-                    $key_id = (int)$nextKey["key_id"];
-                }
+                $item["key_id"] = $key_id;
+                $itemsToPurchase[] = $item;
             }
+
+            $stmt = mysqli_prepare($conn,
+                "DELETE FROM shopping_cart
+                WHERE cart_item_id = ? AND user_id = ?");
+
+                foreach ($shoppingCart as $item)
+                {
+                    $cart_item_id = (int)$item["cart_item_id"];
+
+                    mysqli_stmt_bind_param(
+                        $stmt, "ii", $cart_item_id, $user_id
+                    );
+
+                    mysqli_stmt_execute($stmt);
+
+                    if (mysqli_stmt_affected_rows($stmt) !== 1)
+                    {
+                        mysqli_stmt_close($stmt);
+
+                        throw new RuntimeException(
+                            "Shopping cart changed during checkout."
+                        );
+                    }
+                }
+
+                mysqli_stmt_close($stmt);
+
+                $orderData = [
+                    "user_id" => $user_id,
+                    "order_id" => $order_id,
+                    "order_number" => $order_id,
+                    "order_date" => date("M j, Y g:i A"),
+                    "payment_method" => "Demo Card",
+                    "subtotal" => $subtotal,
+                    "gst" => $gst,
+                    "pst" => $pst,
+                    "taxes" => $taxes,
+                    "total" => $total,
+                    "items" => $itemsToPurchase
+                ];
+
+                mysqli_commit($conn);
+
+                return [
+                    "success" => true,
+                    "orderData" => $orderData
+                ];
         }
-
-        mysqli_stmt_close($stmt);
-
-        $stmt = mysqli_prepare($conn, "DELETE FROM shopping_cart WHERE user_id = ?");
-
-        if (!$stmt)
+        catch (Throwable $e)
         {
-            restoreCheckoutKeys($conn, $assignedKeys, $user_id);
+            mysqli_rollback($conn);
+
+            error_log($e->getMessage());
 
             return [
                 "success" => false,
-                "message" => "Could not clear shopping cart."
+                "message" => "Could not complete your order."
             ];
         }
-
-        mysqli_stmt_bind_param($stmt, "i", $user_id);
-
-        if (!mysqli_stmt_execute($stmt))
-        {
-            mysqli_stmt_close($stmt);
-
-            restoreCheckoutKeys($conn, $assignedKeys, $user_id);
-
-            return [
-                "success" => false,
-                "message" => "Could not clear shopping cart."
-            ];
-        }
-
-        mysqli_stmt_close($stmt);
-
-        $orderData = [
-            "user_id" => $user_id,
-            "order_number" => date("YmdHis"),
-            "order_date" => date("M j, Y g:i A"),
-            "payment_method" => "Demo Card",
-            "subtotal" => $subtotal,
-            "gst" => $gst,
-            "pst" => $pst,
-            "taxes" => $taxes,
-            "total" => $total,
-            "items" => $itemsToPurchase
-        ];
-
-        return [
-            "success" => true,
-            "orderData" => $orderData
-        ];
     }
 
 
@@ -304,5 +299,3 @@
 
         return $result;
     }
-?>
-

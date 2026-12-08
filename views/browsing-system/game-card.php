@@ -4,7 +4,7 @@
 
     <div class="image-container">
 
-        <img src="<?= htmlspecialchars($game['image_path'] ?? '../../public/images/placeholder.jpg') ?>"
+        <img src="../..<?= htmlspecialchars($game['image_path'] ?? '../../public/images/placeholder.jpg') ?>"
              alt="<?= htmlspecialchars($game['game_name']) ?>">
 
         <span class="price-tag">

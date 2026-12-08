@@ -1,6 +1,6 @@
 <div class="purchase-card">
     <?php if (!empty($purchase['image'])) { ?>
-        <img src="<?php echo htmlspecialchars($purchase['image']); ?>" alt="Game Cover">
+        <img src="../..<?php echo htmlspecialchars($purchase['image']); ?>" alt="Game Cover">
     <?php } ?>
     <div class="purchase-info">
         <h2><?php echo htmlspecialchars($purchase['title']); ?></h2>

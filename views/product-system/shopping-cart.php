@@ -25,9 +25,8 @@
   <body>
     <style>
         body {
-            background-image: url('/COMP3540-Final-Project/public/images/bg-10-crowns.svg');
-            background-repeat: no-repeat;
-            background-size: cover;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #3C1518 center / cover no-repeat fixed;
         }
 
         .scroll-arrow 
@@ -303,6 +302,13 @@
         .deleteBtn:hover svg {
             transform: scale(1.1);
         }
+
+        #emptyCartText {
+            font-size: 32px;
+            font-weight: bold;
+            color:#F2F3AE;
+        }
+
     </style>
       
     <div class="scroll-container">
@@ -314,10 +320,12 @@
                 <?php 
                 if (empty($shoppingCart))
                 {
-                    echo "<p>Your shopping cart is empty.</p>";
+                    echo "<p id='emptyCartText'>Your shopping cart is empty.</p>";
+                    echo "<style> .purchaseInformation p { display:none } </style>";
                 }
                 else
                 {
+                    echo "<style> .purchaseInformation p { display:block } </style>";
                     foreach ($shoppingCart as $item) 
                     {
                         require __DIR__ . '/cart-item.php';
@@ -330,7 +338,6 @@
                         <p>Subtotal: $<?php echo number_format($subtotal, 2); ?></p>
                         <p>GST (5%): $<?php echo number_format($gst, 2); ?></p>
                         <p>PST (7%): $<?php echo number_format($pst, 2); ?></p>
-                        <p>Taxes: $<?php echo number_format($taxes, 2); ?></p>
                     </div>
                 </div>
                 <hr/>

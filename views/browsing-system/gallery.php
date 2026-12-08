@@ -161,7 +161,7 @@
                 right: 10px;
                 background-color: rgba(15, 15, 15, 0.9);
                 color: #4ade80;
-                front-weight: bold;
+                font-weight: bold;
                 font-size: 15px;
                 padding: 6px 12px;
                 border-radius: 4px;

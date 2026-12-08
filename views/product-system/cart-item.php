@@ -1,6 +1,6 @@
 
 <div class="cart-item">
-    <img src="<?php echo htmlspecialchars($item['image_path'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+    <img src="../..<?php echo htmlspecialchars($item['image_path'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
          alt="<?php echo htmlspecialchars($item['game_name'], ENT_QUOTES, 'UTF-8'); ?>"
          class="cart-image">
 

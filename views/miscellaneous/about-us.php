@@ -12,9 +12,7 @@
 
       body {
             font-family: Arial, Helvetica, sans-serif;
-            background-image: url('../public/images/bg-10-crowns.svg');
-            background-repeat: no-repeat;
-            background-size: cover;
+            background: #3C1518 center / cover no-repeat fixed;
         }
 
         .scroll-arrow 

@@ -111,19 +111,66 @@
     
     function findUserAccount($conn, $user_id)
     {
-        $sql = "SELECT username, email FROM login WHERE user_id = ?";
+        $sql = "SELECT l.username, l.email, a.profile_image FROM login l LEFT JOIN account_settings a ON l.user_id = a.user_id WHERE l.user_id = ?";
 
         $stmt = mysqli_prepare($conn, $sql);
-
-        if (!$stmt) 
-            return false;
 
         mysqli_stmt_bind_param($stmt, "i", $user_id);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
         $user = mysqli_fetch_assoc($result);
         mysqli_stmt_close($stmt);
-
         return $user;
+    }
+
+    function updateUserProfile($conn, $user_id, $username)
+    {
+        $sql = "UPDATE login SET username = ? WHERE user_id =?";
+
+        $stmt = mysqli_prepare($conn, $sql);
+
+        mysqli_stmt_bind_param($stmt, "si", $username, $user_id);
+
+        $success = mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+
+        return $success;
+    }
+
+    function verifyCurrentPassword($conn, $user_id, $password)
+    {
+        $sql = "SELECT password_hash FROM login WHERE user_id = ?";
+
+        $stmt = mysqli_prepare($conn, $sql);
+
+        mysqli_stmt_bind_param($stmt, "i", $user_id);
+
+        mysqli_stmt_execute($stmt);
+
+        $result = mysqli_stmt_get_result($stmt);
+
+        $user = mysqli_fetch_assoc($result);
+
+        mysqli_stmt_close($stmt);
+
+        return $user && password_verify(
+            $password,
+            $user["password_hash"]
+        );
+    }
+
+    function updateProfileImage($conn, $user_id, $filename)
+    {
+        $sql = "INSERT INTO account_settings (user_id, profile_image) VALUES (?, ?) ON DUPLICATE KEY UPDATE profile_image = ?";
+
+        $stmt = mysqli_prepare($conn, $sql);
+
+        mysqli_stmt_bind_param($stmt, "iss", $user_id, $filename, $filename);
+
+        $success = mysqli_stmt_execute($stmt);
+
+        mysqli_stmt_close($stmt);
+
+        return $success;
     }
 ?>

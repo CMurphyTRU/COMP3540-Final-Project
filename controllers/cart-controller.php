@@ -1,4 +1,6 @@
 <?php
+    require_once '../models/paymentmodel.php';
+
     if (empty($_SESSION["user_id"]))
     {
         header("Location: index.php?controller=Auth&cmd=Login");
@@ -16,7 +18,8 @@
 
             include "../views/product-system/shopping-cart.php";
             break;
-        case "Payment":
+        
+            case "Payment":
             $shoppingCart = findUserShoppingCart($conn, $user_id);
 
             if (empty($shoppingCart))
@@ -50,6 +53,7 @@
 
             include "../views/product-system/payment.php";
             break;
+        
         case "Order":
             if ($_SERVER["REQUEST_METHOD"] == "POST")
             {
@@ -83,6 +87,21 @@
                     exit;
                 }
 
+                if (($_POST["save_payment"] ?? "") === "1")
+                {
+                    try
+                    {
+                        savePaymentInformation($conn, $user_id);
+                    }
+                    catch (mysqli_sql_exception $e)
+                    {
+                        error_log($e->getMessage());
+
+                        $_SESSION["payment_warning"] = "Order completed, but payment method could not be saved";
+                    }
+                }
+                    
+
                 $_SESSION["latest_order"] = $result["orderData"];
 
                 header("Location: index.php?controller=Cart&cmd=Order");
@@ -99,11 +118,13 @@
 
             include "../views/product-system/order.php";
             break;
+        
         case "Keys":
             $ownedKeys = findUserGameKeys($conn, $user_id);
 
             include "../views/product-system/key.php";
             break;
+        
         case "RemoveItem":
             if ($_SERVER["REQUEST_METHOD"] == "POST")
             {

@@ -461,6 +461,13 @@
                 text-align: center;
                 margin-top: 18px;
             }
+
+            .savePaymentContainer {
+                display: inline;
+                
+                
+                border: 1px solid black;
+            }
         </style>
     </head>
     <body>
@@ -492,17 +499,17 @@
                         <h1 class="title">Payment Method</h1>
                         <label class="pay-card selected">
                             <input type="radio" name="payment_method" value="card" checked required>
-                            <img src="/COMP3540-Final-Project/public/images/card.svg" alt="Credit Card">
+                            <img src="../../COMP3540-Final-Project/public/images/card.svg" alt="Credit Card">
                             <p>Credit / Debit Card</p>
                             <div class="dot active"></div>
                         </label>
                         <div class="pay-card unavailable">
-                            <img src="/COMP3540-Final-Project/public/images/paypal.svg" alt="PayPal">
+                            <img src="../../COMP3540-Final-Project/public/images/paypal.svg" alt="PayPal">
                             <p>PayPal (Coming Soon)</p>
                             <div class="dot"></div>
                         </div>
                         <div class="pay-card unavailable">
-                            <img src="/COMP3540-Final-Project/public/images/gift-card.svg" alt="Gift Card">
+                            <img src="../../COMP3540-Final-Project/public/images/gift-card.svg" alt="Gift Card">
                             <p>Gift Card / Store Credit (Coming Soon)</p>
                             <div class="dot"></div>
                         </div>
@@ -524,6 +531,14 @@
                         </div>
                         <label class="input-label" for="cardholderName">Name on Card</label>
                         <input class="detail-input" id="cardholderName" type="text" placeholder="John Doe" autocomplete="off" required>
+                        <label class="input-label">
+                            <input type="checkbox"
+                                name="save_payment"
+                                value="1">
+                            Save payment method for future purchases
+                        </label>
+                        
+                        
                     </div>
                     <div class="order-summary">
                         <h1 class="title">Order Summary</h1>
@@ -531,7 +546,7 @@
                             <div class="summary-game">
                                 <?php if (!empty($item['image_path'])) { ?>
                                     <img
-                                        src="<?php echo htmlspecialchars($item['image_path'], ENT_QUOTES, 'UTF-8'); ?>"
+                                        src="../..<?php echo htmlspecialchars($item['image_path'], ENT_QUOTES, 'UTF-8'); ?>"
                                         alt="<?php echo htmlspecialchars($item['game_name'], ENT_QUOTES, 'UTF-8'); ?>"
                                     >
                                 <?php } ?>
@@ -556,10 +571,6 @@
                         <div class="summary-line">
                             <span>PST (7%)</span>
                             <span>$<?php echo number_format($pst, 2); ?></span>
-                        </div>
-                        <div class="summary-line">
-                            <span>Taxes</span>
-                            <span>$<?php echo number_format($taxes, 2); ?></span>
                         </div>
                         <div class="summary-total">
                             <span>Total</span>

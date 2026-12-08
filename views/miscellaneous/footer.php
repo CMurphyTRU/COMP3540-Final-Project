@@ -13,6 +13,8 @@
             <a href="index.php?controller=Information&cmd=PrivacyPolicy">Privacy Policy</a>
 
             <a href="index.php?controller=Information&cmd=TermsAndConditions">Terms & Conditions</a>
+
+            <a href="index.php?controller=Admin">Control Panel</a>
         </div>
 
         <hr>

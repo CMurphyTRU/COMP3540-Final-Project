@@ -277,7 +277,7 @@
     <body>
         <div class="page-container">
             <div class="banner">
-                <img src="<?php
+                <img src="../..<?php
                         if (!empty($gameData['image_path'])) {
                             echo htmlspecialchars($gameData['image_path']);
                         } else {
@@ -303,7 +303,7 @@
                         <?php if (!empty($gameScreenshots)) { ?>
                             <?php foreach ($gameScreenshots as $screenshot) { ?>
                                 <div class="screenshot">
-                                    <img src="<?php echo htmlspecialchars($screenshot['image_path']); ?>" alt="Game Screenshot">
+                                    <img src="../..<?php echo htmlspecialchars($screenshot['image_path']); ?>" alt="Game Screenshot">
                                 </div>
                             <?php } ?>
                         <?php } else { ?>

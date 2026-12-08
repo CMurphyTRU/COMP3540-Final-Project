@@ -11,26 +11,24 @@
     <style>
       body {
             font-family: Arial, Helvetica, sans-serif;
-            background-image: url('../public/images/bg-10-crowns.svg');
-            background-repeat: no-repeat;
-            background-size: cover;
+            background-color: rgb(90, 21, 24);
         }
 
         .glasscard
         {
             position: relative;
-            width: 50vw;
+            width: min(900px, calc(100vw - 32px));
             height: auto;
             box-sizing: border-box;
             top: auto;
-            margin: 20px 20px;
+            margin: 24px 16px;
             flex-shrink: 0;
             background-color: #2a2a2a;
             border-radius: 15px;
             box-shadow: 0 10px 24px rgba(0, 0, 0, 0.63);
             display: flex;
             flex-direction: column;
-            padding: 0 30px 20px;
+            padding: 0 42px 36px;
         }
 
         .scroll-container {
@@ -60,8 +58,9 @@
             box-shadow: inset 0px 3px 6px rgba(0, 0, 0, 0.15), inset 0px -1px 0px rgba(255, 255, 255, 0.6);
             border: 1px solid rgba(0, 0, 0, 0.05);
             border-radius: 8px;
-            padding: 20px;
-            margin: 20px;
+            box-sizing: border-box;
+            padding: 36px;
+            margin: 30px 0;
             height: auto;
         }
 
@@ -69,26 +68,41 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            width: 100%;
+            min-width: 0;
         }
 
         .signup-container h1 {
-            font-size: 42px;
-            color: #D58936;
-            margin: 0 0 20px 0;
-            padding-bottom: 12px;
-            padding-top: 32px;
+            box-sizing: border-box;
+            width: 100%;
+            font-size: 48px;
+            line-height: 1.2;
+            color: #F2F3AE;
+            font-family: Georgia, serif;
+            text-align: center;
+            margin: 0 0 24px;
+            padding-top: 36px;
+            padding-bottom: 18px;
             border-bottom: 3px solid #A44200;
         }
 
         .signup-container .sunken-box {
-            width: 80%;
+            width: 100%;
+            display: block;
+        }
+
+        .sunken-box form {
+            width: 100%;
+            min-width: 0;
         }
 
         #loginPrompt {
             display: block;
-            margin: 50px auto;
+            margin: 36px auto 0;
             color: #D58936;
             text-align: center;
+            font-size: 27px;
+            line-height: 1.5;
         }
 
         #loginPrompt a {
@@ -104,32 +118,33 @@
         .input-group {
             display: flex;
             flex-direction: column;
-            margin-top: 30px;
-            margin-bottom: 30px;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 0 0 30px;
         }
 
         .input-group label {
-            font-size: 26px;
+            font-size: 30px;
             font-weight: bold;
             color: #D58936;
-            margin-bottom: 10px;
-            
+            margin: 0 0 12px;
         }
 
         .input-group input {
             width: 100%;
             box-sizing: border-box;
-            height: 80px;
-            font-size: 40px;
-            padding-left: 5px;
+            height: 87px;
+            font-size: 27px;
+            padding: 0 18px;
 
             background: rgba(255, 255, 255, 0.4);
             color: #3C1518;
 
             border: 2px solid rgba(105, 20, 14, 0.2);
-            border-radius: 12px;
+            border-radius: 18px;
 
             outline: none;
+            margin: 0;
 
             transition: all 0.25s ease;
         }
@@ -148,7 +163,7 @@
 
         .input-group input::placeholder {
             color: rgba(60, 21, 24, 0.55);
-            font-size: 40px;
+            font-size: 24px;
         }
 
         .signin-button
@@ -157,13 +172,14 @@
             color: #F2F3AE; 
             text-transform: uppercase;
             font-weight: bold;
-            font-size: 20px;
-            border-radius: 8px;
-            height: 60px;
+            font-size: 30px;
+            border-radius: 12px;
+            height: 90px;
             box-shadow: 0 8px 1px #A44200;
             border: none;
             width: 100%;
             margin-bottom: 5px;
+            box-sizing: border-box;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             cursor: pointer;  
             font-family: Georgia, serif;

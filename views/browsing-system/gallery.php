@@ -227,6 +227,8 @@
             <button class="filter-button" data-filter="action">Action</button>
             <button class="filter-button" data-filter="strategy">Strategy</button>
             <button class="filter-button" data-filter="racing">Racing</button>
+            <button class="filter-button" data-filter="simulation">Simulation</button>
+            <button class="filter-button" data-filter="metroidvania">Metroidvania</button>
         </nav>
         <main class="store-grid" id="game-gird">
             <?php foreach ($browseData as $game): ?>

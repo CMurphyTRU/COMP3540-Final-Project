@@ -10,6 +10,8 @@ CREATE TABLE login
     password_hash VARCHAR(255) NOT NULL,
     remember_token_hash VARCHAR(255),
     remember_expires_at INT,
+    reset_token_hash CHAR(64) DEFAULT NULL UNIQUE,
+    reset_expires_at DATETIME DEFAULT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     created_by INT UNSIGNED NULL,
     FOREIGN KEY (created_by) REFERENCES login(user_id) ON DELETE SET NULL
@@ -18,9 +20,7 @@ CREATE TABLE login
 CREATE TABLE account_settings
 (
     user_id INT UNSIGNED PRIMARY KEY,
-    first_name VARCHAR(50),
-    last_name VARCHAR(50),
-    display_name VARCHAR(50),
+    profile_image VARCHAR(500) DEFAULT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     created_by INT UNSIGNED NULL,
     FOREIGN KEY (user_id) REFERENCES login(user_id) ON DELETE CASCADE,

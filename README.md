@@ -5,7 +5,7 @@ Development was conducted mainly without the use of ai, please see paragraph out
 
 Coding distrabution was broken into sections where teammembers claimed a section, this exchange was documented on discord, code was also implemented into the project and documented on Github, for further information on contribution please contact each student individually.
 
-**Details on how the web application was developed:**
+# **Details on how the web application was developed:**
 Our web application was ordered using this file structure:
 **controllers:** Handles requests and organizes pages.
 **models:** Runs SQL queries and database logic.
@@ -37,7 +37,7 @@ Our project was completed by two group members with the workloaded roughly evenl
 __Branching and Code Integration__
 Each group member worked on individual Git branches to develop their chosen sections without interfering with other group members work. After a group member completed a section they merged their branch into the main branch. When merge conflicts were encountered, the conflicts were fixed and merge was put through.
 
-**Database Structure details:**
+# **Database Structure details:**
 Every table has a Unique ID, recorded data and time, and a created by column.
 
 The game_store database consists of 12 tables that store and manage the information required for Cartridge Kings. The tables are connected through primary and foreign keys to maintain data integrity and establish relationships between users, games, purchases, and payment information.
@@ -254,9 +254,7 @@ A unique constraint on user_id and game_id prevents customers from adding duplic
 
 Foreign key constraints are used throughout the database to maintain relationships between records and prevent invalid references. Depending on the relationship, cascading deletion, restricted deletion, or setting foreign keys to NULL is used to maintain referential integrity. The created_at and created_by columns also provide basic record tracking by identifying when records were created and which users were responsible for creating them.
 
-# explain each table could just a point form list explaining each column etc...
-
-**Structure of the Webpages:**
+# **Structure of the Webpages:**
 - Entrance to the website is through index.php witch is a controller that directs the user to a login view
 - on most pages you will see the (navigation-bar) and the (footer)
 - the user can SignUp, Login, or Continue as Guest. If the user logins in they need a valid login checked against our database, if the user signs up they need to enter some valid account details
@@ -281,7 +279,7 @@ Foreign key constraints are used throughout the database to maintain relationshi
 **if the user logged in using a admin account**
 - they can access the admin pannel (admin-control-panel) by using the footer.
 
-**Development Tools**
+# **Development Tools**
 We developed our site using PHP, MySQL, HTML, CSS, and Javascript. XAMPP was used to host the website locally and give us an Apache web server to use for previews and the database. We used phpMyAdmin to create, manage, and inspect the database. Visual Studio code was used to write and maintain our code. We used github for version control and collaboration between group members. Below is a point form list outlining all tools and languages.
 Languages:
 - HTML
@@ -298,7 +296,7 @@ Tools:
 - Claude code for images
 - Copilot/Qwen for code cleanup
 
-**To deploy the application the following steps need to be executed in order:**
+# **To deploy the application the following steps need to be executed in order:**
 1. download the file and place within XAMPP htdocs under the file name "COMP3540-Final-Project" if images in the project do not load your file name is incorrect.
 2. Open XAMPP Control Panel.
 3. Start Apache.

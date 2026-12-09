@@ -1,20 +1,92 @@
 <?php
-    $cmd = $_REQUEST["cmd"] ?? "BrowseProducts";
+
+    require_once __DIR__ . "/../models/gamemodel.php";
+
+    $cmd = $_REQUEST["cmd"] ?? "browse-products";
 
     switch ($cmd)
     {
-        case "BrowseProducts":
-            //for browseData grab data by connecting to the database through models and pulling json or something formatting will be done in the gallery.php
-            $browseData = null; //Change this to a JSON file having all the game cards in the website
+        case "browse-products":
+            $browseData = getAllGames();
+
             include "../views/browsing-system/gallery.php";
             break;
         case "GameInfo":
-            //for gamedata grab data by connecting to the database through models and pulling json or something formatting will be done in the game-info.php
-            $gameData = null; //Change this to a JSON file of the game data or something that way we can pass from the gallery to game info what game the user clicked on
-            include "../views/browsing-system/game-info.php";
+            $game_id = (int)($_GET["id"] ?? 0);
+            $gameData = getGameById($game_id);
+
+            if ($gameData)
+            {
+                $gameScreenshots = getGameScreenshots($game_id);
+
+                if ((int)$gameData["available_keys"] <= 0)
+                {
+                    $cartError = "Sorry, this game has sold out. All available keys have been purchased.";
+                }
+
+                include "../views/browsing-system/game-info.php";
+            }
+            else
+            {
+                $browseData = getAllGames();
+
+                include "../views/browsing-system/gallery.php";
+            }
+
+            break;
+        case "AddToCart":
+            $game_id = (int)($_POST["game_id"] ?? 0);
+
+            $gameData = getGameById($game_id);
+
+            if ($gameData && (int)$gameData["available_keys"] <= 0)
+            {
+                $_SESSION["store_alert"] = "Sorry, this game has sold out. All available keys have been purchased.";
+
+                header("Location: index.php?controller=Product&cmd=browse-products");
+                exit;
+            }
+
+            if (empty($_SESSION["user_id"]))
+            {
+                header("Location: index.php?controller=Auth&cmd=Login");
+                exit;
+            }
+
+            $user_id = (int)$_SESSION["user_id"];
+
+            if (addGameToCart($game_id, $user_id))
+            {
+                header("Location: index.php?controller=Cart&cmd=ShoppingCart");
+                exit;
+            }
+
+            $gameData = getGameById($game_id);
+
+            if ($gameData && (int)$gameData["available_keys"] <= 0)
+            {
+                $_SESSION["store_alert"] = "Sorry, this game has sold out. All available keys have been purchased.";
+
+                header("Location: index.php?controller=Product&cmd=browse-products");
+                exit;
+            }
+
+            if ($gameData)
+            {
+                $gameScreenshots = getGameScreenshots($game_id);
+                $cartError = "Could not add game to shopping cart.";
+
+                include "../views/browsing-system/game-info.php";
+            }
+            else
+            {
+                echo "<p>Game not found.</p>";
+            }
+
             break;
         default:
-            include "../views/browsing-system/gallery.php"; //change this to an error page
+            http_response_code(404);
+            echo "Page Not Found.";
             break;
     }
 ?>

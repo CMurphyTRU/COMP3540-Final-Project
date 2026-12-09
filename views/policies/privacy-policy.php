@@ -5,14 +5,45 @@
     
     <link rel="stylesheet" href="../../public/CSS/styles.css">
 
-    <?php require_once '../miscellaneous/navigation-bar.php'; ?>
+    <?php require_once '../views/miscellaneous/navigation-bar.php'; ?>
   </head>
   <body>
       <style>
+        html
+        {
+            scroll-behavior: smooth;
+        }
+
+        .scroll-arrow 
+        {
+            position: fixed;
+            right: 25px;
+            z-index: 1000;
+            width: 45px;
+            height: 45px;
+            border: 2px solid #D58936;
+            border-radius: 50%;
+            background: #3C1518;
+            color: #F2F3AE;
+            font-size: 25px;
+            cursor: pointer;
+            display: none;
+        }
+
+        #scroll-up 
+        {
+            top: 170px;
+        }
+
+        #scroll-down 
+        {
+            bottom: 20px;
+        }
+
       body {
-            background-image: url('../../public/images/bg-10-crowns.svg');
-            background-repeat: no-repeat;
-            background-size: cover;
+            font-size: 36px;
+            color: #F2F3AE; 
+            background-color: rgb(90, 21, 24);
         }
 
         .scroll-container {
@@ -39,34 +70,45 @@
 
         .glasscard
         {
-            /* From https://css.glass */
             position: relative;
-            
             width: 80%;
             height: auto;
-
+            box-sizing: border-box;
             top: auto;
             margin: 20px 0;
             flex-shrink: 0;
-            
-            
-            background: rgba(255, 255, 255, 0);
-            border-radius: 16px;
-            
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 1);
-            
-            backdrop-filter: blur(13.6px);
-            -webkit-backdrop-filter: blur(13.6px);
+            background-color: #2a2a2a;
+            border-radius: 15px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.63);
+            display: flex;
+            flex-direction: column;
+            padding: 0 30px 20px;
+        }
+
+        .glasscard h2 {
+            font-family: Georgia, serif;
+            color:#D58936;
+        }
+
+        .glasscard h1 {
+            font-family: Georgia, serif;
+            color:#D58936;
         }
 
         .privacyPolicy {
             margin: 30px 30px;
             font-size: 20px;
             color: #F2F3AE;
+            font-family: Arial, Helvetica, sans-serif;
 
         }
       </style>
-      
+        <script>
+            const backgrounds = ['bg-1-controller-symbols.svg', 'bg-2-edge-stripes.svg', 'bg-3-sunburst.svg', 'bg-4-corner-arches.svg', 'bg-5-pixel-matrix.svg'];
+
+            const pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+            document.documentElement.style.backgroundImage = "url(../public/images/" + pick + ")";
+        </script>
       <div class="scroll-container">
         <div class="glasscard">
             <div class="privacyPolicy">
@@ -176,6 +218,54 @@
                 <b>Cartridge Kings — Browse. Buy. Play. Rule the Game.</b>
             </div>
         </div>
+        <?php require_once __DIR__ . '/../miscellaneous/footer.php'; ?>
       </div>
+    <button id="scroll-up" class="scroll-arrow">↑</button>
+    <button id="scroll-down" class="scroll-arrow">↓</button>
+
+    <script>
+        var scrollContainer = document.querySelector(".scroll-container");
+        var upButton = document.getElementById("scroll-up");
+        var downButton = document.getElementById("scroll-down");
+
+        function updateScrollButtons()
+        {
+            var scrollPosition = scrollContainer.scrollTop;
+            var containerHeight = scrollContainer.scrollHeight;
+            var visibleHeight = scrollContainer.clientHeight;
+
+            if (scrollPosition > 0)
+            {
+                upButton.style.display = "block";
+            }
+            else
+            {
+                upButton.style.display = "none";
+            }
+
+            if (scrollPosition + visibleHeight < containerHeight - 5)
+            {
+                downButton.style.display = "block";
+            }
+            else
+            {
+                downButton.style.display = "none";
+            }
+        }
+
+        scrollContainer.addEventListener("scroll", updateScrollButtons);
+
+        upButton.addEventListener("click", function()
+        {
+            scrollContainer.scrollTo(0, 0);
+        });
+
+        downButton.addEventListener("click", function()
+        {
+            scrollContainer.scrollTo(0, scrollContainer.scrollHeight);
+        });
+
+        updateScrollButtons();
+    </script>
   </body>
 </html>

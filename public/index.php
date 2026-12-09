@@ -1,8 +1,10 @@
 <?php
     session_start();
 
+
     require_once __DIR__ . '/../models/users_db.php';
     require_once __DIR__ . '/../models/usermodel.php';
+    require_once __DIR__ . '/../models/ordermodel.php';
 
     if (empty($_SESSION["user_id"]) &&!empty($_COOKIE["remember_me"]))
     {
@@ -20,7 +22,8 @@
             setcookie("remember_me", "", time() - 3600, "/");
         }
     }
-
+    
+    $admin_ids = [1];
     $controller = $_REQUEST["controller"] ?? "Auth";
 
     switch ($controller)
@@ -40,6 +43,8 @@
         case "Admin":
             include "../controllers/admin-controller.php";
             break;
+        case "Information":
+            include "../controllers/information-controller.php";
         default:
             echo "<p>Unknown controller</p>"; //change this to an error page
             break;

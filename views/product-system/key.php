@@ -1,18 +1,47 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Log in</title>
-    
-    <link rel="stylesheet" href="../../public/CSS/styles.css">
+    <title>My Game Keys</title>
 
-    <?php require_once '../miscellaneous/navigation-bar.php'; ?>
-  </head>
-  <body>
-      <style>
+    <link rel="stylesheet" href="/COMP3540-Final-Project/public/CSS/styles.css">
+
+    <?php require_once __DIR__ . '/../miscellaneous/navigation-bar.php'; ?>
+
+    <style>
         body {
-            background-image: url('../../public/images/bg-10-crowns.svg');
-            background-repeat: no-repeat;
-            background-size: cover;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #3C1518 center / cover no-repeat fixed;
+        }
+
+        html 
+        {
+            scrollbar-width: none;
+        }
+
+        .scroll-arrow 
+        {
+            position: fixed;
+            right: 25px;
+            z-index: 1000;
+            width: 45px;
+            height: 45px;
+            border: 2px solid #D58936;
+            border-radius: 50%;
+            background: #3C1518;
+            color: #F2F3AE;
+            font-size: 25px;
+            cursor: pointer;
+            display: none;
+        }
+
+        #scroll-up 
+        {
+            top: 170px;
+        }
+
+        #scroll-down 
+        {
+            bottom: 20px;
         }
 
         .scroll-container {
@@ -34,62 +63,51 @@
             box-sizing: border-box;
 
             scrollbar-width: none;
-            
         }
 
         .glasscard
         {
-            /* From https://css.glass */
             position: relative;
-            
             width: 80%;
             height: auto;
-
-            top: auto;
-            margin: 20px 0;
+            box-sizing: border-box;
+            margin: 20px auto;
             flex-shrink: 0;
-            
-            
-            background: rgba(255, 255, 255, 0);
-            border-radius: 16px;
-            
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 1);
-            
-            backdrop-filter: blur(13.6px);
-            -webkit-backdrop-filter: blur(13.6px);
+            background-color: #2a2a2a;
+            border-radius: 15px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.63);
+            display: flex;
+            flex-direction: column;
+            padding: 0 30px 20px;
         }
+
+        
 
         .gameKeyContainer {
-            margin: 100px;
-        }
+            display: flex;
+            flex-direction: row;
 
-        #gameKey {
-            font-size: 40px;
-            
-            font-family: monospace;
-            letter-spacing: 1px;
+            align-items: center;
+            justify-content: center;
+
+            margin: 50px;
+            gap: 20px;
         }
 
         .keyView {
             display: flex;
             flex-direction: column;
-            
+            flex: 1;
+            min-width: 0;
         }
-
-        .gameKeyContainer {
-            display: flex;
-            flex-direction: row;
-            
-            align-items: center;
-            justify-content: center;
-        }
+        
 
         .gameKeyContainer label {
-            font-size: 26px;
-            font-weight: bold;
-            color: #D58936;
-            margin-bottom: 10px;
-            
+            font-size: 36px;
+            color: #F2F3AE; 
+            font-family: Georgia, serif;
+            margin-bottom: 20px;
+        
         }
 
         .gameKeyContainer input {
@@ -108,8 +126,6 @@
             outline: none;
 
             transition: all 0.25s ease;
-
-            pointer-events: none;
         }
 
         .gameKeyContainer input:hover {
@@ -124,78 +140,173 @@
             box-shadow: 0 0 0 4px rgba(164, 66, 0, 0.15);
         }
 
+        .gameKeyContainer input::placeholder {
+            color: rgba(60, 21, 24, 0.55);
+            font-size: 40px;
+        }
+
         .viewButton {
-            
             display: flex;
             align-items: center;
-            margin-top: 40px;
-            margin-left: 30px;
+            margin-top: 60px;
             
         }
 
-        
-
-        #showKey 
+        .showKey
         {
             background: #D58936;
-            color: #F2F3AE; 
+            color: #F2F3AE;
+
             text-transform: uppercase;
             font-weight: bold;
             font-size: 20px;
+
             border-radius: 8px;
             height: 60px;
+
             box-shadow: 0 8px 1px #A44200;
             border: none;
+
             width: 100px;
             margin-bottom: 5px;
+
             transition: transform 0.2s ease, box-shadow 0.2s ease;
-            cursor: pointer;  
+
+            cursor: pointer;
             font-family: Georgia, serif;
         }
 
-        #showKey:hover
+        .showKey:hover
         {
             transform: translateY(-2px);
             box-shadow: 0 10px 1px #A44200;
         }
 
-        #showKey:active
+        .showKey:active
         {
             transform: translateY(6px);
             box-shadow: 0 2px 1px #A44200;
         }
-      </style>
-      
-      <div class="scroll-container">
+
+        .empty-keys {
+            color: #D58936;
+            font-size: 22px;
+            margin: 50px;
+        }
+
+    </style>
+  </head>
+  <script>
+            const backgrounds = ['bg-1-controller-symbols.svg', 'bg-2-edge-stripes.svg', 'bg-3-sunburst.svg', 'bg-4-corner-arches.svg', 'bg-5-pixel-matrix.svg'];
+
+            const pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+            document.documentElement.style.backgroundImage = "url(../public/images/" + pick + ")";
+        </script>
+  <body>
+    <div class="scroll-container">
         <div class="glasscard">
-            <div class="gameKeyContainer">
-                <div class="keyView">
-                    <label for="gameKey">View your game key</label>
-                    <input type="password" name="gameKey" id="gameKey" value="A7K9P-M3X8Q-L2V5R" readonly></input>
-                </div>
+            <?php if (empty($ownedKeys)) { ?>
+                <p class="empty-keys">You don't have any game keys yet.</p>
+            <?php } else { ?>
 
-                <div class="viewButton">
-                    <button type="button" id="showKey">View</button>
-                </div>
-            </div>
+                <?php foreach ($ownedKeys as $item) { ?>
+
+                    <div class="gameKeyContainer">
+
+                        <div class="keyView">
+                            <label for="gameKey<?php echo $item['key_id']; ?>"> <?php echo htmlspecialchars($item['game_name']); ?></label>
+                            <input type="password" class="gameKeyInput" id="gameKey<?php echo $item['key_id']; ?>" value="<?php echo htmlspecialchars($item['key_value']); ?>" readonly>
+                        </div>
+
+
+                        <div class="viewButton">
+                            <button type="button" class="showKey">View</button>
+                        </div>
+                    </div>
+                <?php } ?>
+
+            <?php } ?>
+
         </div>
-      </div>
+        <?php require_once __DIR__ . '/../miscellaneous/footer.php'; ?>
+    </div>
 
-      <script>
 
-        const gameKey = document.getElementById("gameKey");
-        const showKey = document.getElementById("showKey");
+    <script>
+        let gameKeys = document.querySelectorAll(".gameKeyInput");
 
-        showKey.addEventListener("click", function() {
-            if (gameKey.type === "password") {
-                gameKey.type = "text";
-                showKey.textContent = "Hide";
-            } else {
-                gameKey.type = "password";
-                showKey.textContent = "View";
+        let showButtons = document.querySelectorAll(".showKey");
+
+        for (let i = 0; i < showButtons.length; i++)
+        {
+            let gameKey = gameKeys[i];
+            let showKey = showButtons[i];
+
+            showKey.addEventListener("click", function()
+            {
+                if (gameKey.type === "password")
+                {
+                    gameKey.type = "text";
+                    showKey.textContent = "Hide";
+                }
+                else
+                {
+                    gameKey.type = "password";
+                    showKey.textContent = "View";
+                }
+            });
+        }
+    </script>
+
+    <button id="scroll-up" class="scroll-arrow">↑</button>
+    <button id="scroll-down" class="scroll-arrow">↓</button>
+
+    <script>
+        var scrollContainer = document.querySelector(".scroll-container");
+
+        var upButton = document.getElementById("scroll-up");
+        var downButton = document.getElementById("scroll-down");
+
+        function updateScrollButtons()
+        {
+            var scrollPosition = scrollContainer.scrollTop;
+            var containerHeight = scrollContainer.scrollHeight;
+            var visibleHeight = scrollContainer.clientHeight;
+
+            if (scrollPosition > 0)
+            {
+                upButton.style.display = "block";
             }
+            else
+            {
+                upButton.style.display = "none";
+            }
+
+            if (scrollPosition + visibleHeight < containerHeight - 5)
+            {
+                downButton.style.display = "block";
+            }
+            else
+            {
+                downButton.style.display = "none";
+            }
+        }
+
+        scrollContainer.addEventListener("scroll", updateScrollButtons);
+
+        window.addEventListener("resize", updateScrollButtons);
+
+        upButton.addEventListener("click", function()
+        {
+            scrollContainer.scrollTo(0, 0);
         });
 
-      </script>
+        downButton.addEventListener("click", function()
+        {
+            scrollContainer.scrollTo(0, scrollContainer.scrollHeight);
+        });
+
+        updateScrollButtons();
+    </script>
   </body>
 </html>

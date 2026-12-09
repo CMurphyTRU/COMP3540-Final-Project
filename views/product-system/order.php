@@ -1,9 +1,45 @@
 
+<?php
+    $orderNumber = $orderData["order_number"];
+    $orderDate = $orderData["order_date"];
+?>
+
 <!DOCTYPE html>
 <html>
     <head>
         <title>Order Review Page</title>
         <style>
+            .scroll-arrow 
+            {
+                position: fixed;
+                right: 25px;
+                z-index: 1000;
+                width: 45px;
+                height: 45px;
+                border: 2px solid #D58936;
+                border-radius: 50%;
+                background: #3C1518;
+                color: #F2F3AE;
+                font-size: 25px;
+                cursor: pointer;
+                display: none;
+            }
+
+            #scroll-up 
+            {
+                top: 170px;
+            }
+
+            #scroll-down 
+            {
+                bottom: 20px;
+            }
+
+            html
+            {
+                scrollbar-width: none;
+            }
+
             html, body
             {
                 margin: 0;
@@ -15,7 +51,7 @@
                 display: flex;
                 flex-direction: column;
                 width: 100%;
-                height: 100%;
+                height: 100vh;
             }
 
             .progress-bar
@@ -136,6 +172,7 @@
                 background-image: url("/images/bg-10-crowns.svg");
                 background-repeat: repeat;
                 flex: 1;
+                min-height: 0;
                 display: flex;
                 justify-content: space-between;
                 align-items: flex-start;
@@ -143,7 +180,6 @@
                 padding: 50px;
                 overflow-x: hidden;
                 overflow-y: auto;
-                min-width: 0;
             }
 
             .confirmation-card, .order-details
@@ -194,6 +230,14 @@
                 margin: 0 0 18px 0;
             }
 
+            .payment-warning
+            {
+                color: #D58936;
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 14px;
+                margin: 0 0 18px 0;
+            }
+
             .order-number
             {
                 color: #D58936;
@@ -212,6 +256,15 @@
                 width: 100%;
                 justify-content: center;
                 gap: 20px;
+            }
+
+            .confirmation-actions a
+            {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-decoration: none;
+                box-sizing: border-box; /* https://www.w3schools.com/css/css3_box-sizing.asp */
             }
 
             .keys-button
@@ -355,6 +408,12 @@
                 white-space: nowrap;
             }
         </style>
+        <script>
+            const backgrounds = ['bg-1-controller-symbols.svg', 'bg-2-edge-stripes.svg', 'bg-3-sunburst.svg', 'bg-4-corner-arches.svg', 'bg-5-pixel-matrix.svg'];
+
+            const pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+            document.documentElement.style.backgroundImage = "url(../public/images/" + pick + ")";
+        </script>
     </head>
     <body>
         <div class="container">
@@ -378,45 +437,160 @@
             </div>
             <div class="confirmation-section">
                 <div class="confirmation-card">
-                    <img class="confirmation-icon" src="/images/check-circle.svg" alt="Order Confirmed">
+                    <img class="confirmation-icon" src="/COMP3540-Final-Project/public/images/check-circle.svg" alt="Order Confirmed">
                     <h1 class="confirmation-title">Thank You for Your Purchase!</h1>
-                    <p class="confirmation-text">Your order has been confirmed and is being processed.</p>
-                    <div class="order-number">Order #0005</div>
+                    <p class="confirmation-text">Your demo order has been completed successfully. <br>Your game keys are now available in your account.</p>
+                    <?php if (!empty($paymentWarning)) { ?>
+                        <p class="payment-warning"><?php echo htmlspecialchars($paymentWarning, ENT_QUOTES, 'UTF-8'); ?></p>
+                    <?php } ?>
+                    <div class="order-number">
+                        Order #<?php echo htmlspecialchars($orderNumber); ?>
+                    </div>
                     <div class="confirmation-actions">
-                        <button class="keys-button">VIEW MY KEYS</button>
-                        <button class="keys-button continue-button">CONTINUE SHOPPING</button>
+                        <a href="index.php?controller=User&cmd=Key" class="keys-button">VIEW MY KEYS</a>
+                        <a href="index.php?controller=Product" class="keys-button continue-button">CONTINUE SHOPPING</a>
                     </div>
                 </div>
                 <div class="order-details">
                     <h1 class="details-title">Order Details</h1>
                     <div class="details-line">
                         <span class="details-label">Order Number</span>
-                        <span class="details-value">#0005</span>
+                        <span class="details-value"><?php echo htmlspecialchars($orderNumber); ?></span>
                     </div>
                     <div class="details-line">
                         <span class="details-label">Date</span>
-                        <span class="details-value">Nov 14, 2026</span>
+                        <span class="details-value"><?php echo htmlspecialchars($orderDate); ?></span>
                     </div>
                     <div class="details-line">
                         <span class="details-label">Payment Method</span>
-                        <span class="details-value">Card (&bull;&bull;&bull;&bull; 3456)</span>
+                        <span class="details-value"><?php echo htmlspecialchars($orderData["payment_method"]); ?></span>
+                    </div>
+                    <div class="details-line">
+                        <span class="details-label">Subtotal</span>
+                        <span class="details-value">$<?php echo number_format($orderData["subtotal"], 2); ?></span>
+                    </div>
+                    <div class="details-line">
+                        <span class="details-label">GST (5%)</span>
+                        <span class="details-value">$<?php echo number_format($orderData["gst"], 2); ?></span>
+                    </div>
+                    <div class="details-line">
+                        <span class="details-label">PST (7%)</span>
+                        <span class="details-value">$<?php echo number_format($orderData["pst"], 2); ?></span>
                     </div>
                     <div class="details-line">
                         <span class="details-label">Total</span>
-                        <span class="details-value details-total">$62.99</span>
+                        <span class="details-value details-total">$<?php echo number_format($orderData["total"], 2); ?></span>
                     </div>
-                    <h2 class="items-title">Items</h2>
-                    <!-- inject php for each game from database -->
-                    <div class="order-game">
-                        <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_600x900.jpg" alt="Cyberpunk 2077">
-                        <div class="game-info">
-                            <div class="game-name">Cyberpunk 2077</div>
-                            <div class="game-platform">PC &bull; Digital Key</div>
+                    <h2 class="items-title">Purchased Games</h2>
+                    <?php foreach ($orderData["items"] as $item) { ?>
+                        <div class="order-game">
+                            <?php if (!empty($item["image_path"])) { ?>
+                                <img src="<?php echo htmlspecialchars($item["image_path"]); ?>" alt="<?php echo htmlspecialchars($item["game_name"]); ?>">
+                            <?php } ?>
+                            <div class="game-info">
+                                <div class="game-name">
+                                    <?php echo htmlspecialchars($item["game_name"]); ?>
+                                </div>
+                                <div class="game-platform">
+                                    PC &bull; Digital Key
+                                </div>
+                            </div>
+                            <div class="game-price">
+                                $<?php echo number_format($item["price"], 2); ?>
+                            </div>
                         </div>
-                        <div class="game-price">$59.99</div>
-                    </div>
+                    <?php } ?>
                 </div>
             </div>
         </div>
+        <button id="scroll-up" class="scroll-arrow">↑</button>
+        <button id="scroll-down" class="scroll-arrow">↓</button>
+
+        <script>
+            var scrollContainer = document.querySelector(".scroll-container");
+
+            if (!scrollContainer)
+            {
+                scrollContainer = document.querySelector(".confirmation-section");
+            }
+
+            var upButton = document.getElementById("scroll-up");
+            var downButton = document.getElementById("scroll-down");
+
+            function updateScrollButtons()
+            {
+                var scrollPosition;
+                var containerHeight;
+                var visibleHeight;
+
+                if (scrollContainer)
+                {
+                    scrollPosition = scrollContainer.scrollTop;
+                    containerHeight = scrollContainer.scrollHeight;
+                    visibleHeight = scrollContainer.clientHeight;
+                }
+                else
+                {
+                    scrollPosition = window.scrollY;
+                    containerHeight = document.documentElement.scrollHeight;
+                    visibleHeight = window.innerHeight;
+                }
+
+                if (scrollPosition > 0)
+                {
+                    upButton.style.display = "block";
+                }
+                else
+                {
+                    upButton.style.display = "none";
+                }
+
+                if (scrollPosition + visibleHeight < containerHeight - 5)
+                {
+                    downButton.style.display = "block";
+                }
+                else
+                {
+                    downButton.style.display = "none";
+                }
+            }
+
+            if (scrollContainer)
+            {
+                scrollContainer.addEventListener("scroll", updateScrollButtons);
+            }
+            else
+            {
+                window.addEventListener("scroll", updateScrollButtons);
+            }
+
+            window.addEventListener("resize", updateScrollButtons);
+
+            upButton.addEventListener("click", function()
+            {
+                if (scrollContainer)
+                {
+                    scrollContainer.scrollTo(0, 0);
+                }
+                else
+                {
+                    window.scrollTo(0, 0);
+                }
+            });
+
+            downButton.addEventListener("click", function()
+            {
+                if (scrollContainer)
+                {
+                    scrollContainer.scrollTo(0, scrollContainer.scrollHeight);
+                }
+                else
+                {
+                    window.scrollTo(0, document.documentElement.scrollHeight);
+                }
+            });
+
+            updateScrollButtons();
+        </script>
     </body>
 </html>

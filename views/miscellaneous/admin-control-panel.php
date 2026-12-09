@@ -407,8 +407,107 @@
             {
                 color: #f87171;            
             }
+            .game-key-container
+            {
+                margin-top: 40px;
+                background-color: #2a2a2a;
+                border-radius: 15px;
+                padding: 20px 30px;
+                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.63);
+                scroll-margin-top: 20px;
+            }
+
+            .game-key-title
+            {
+                font-size: 36px;
+                color: #F2F3AE;
+                font-family: Georgia, serif;
+                margin-top: 10px;
+            }
+
+            .game-key-grid
+            {
+                display: flex;
+                flex-direction: column;
+                overflow-x: auto;
+            }
+
+            .game-key-header, .game-key-row
+            {
+                display: grid;
+                grid-template-columns: 70px 1fr 1.5fr 100px 100px 150px;
+                align-items: center;
+                gap: 15px;
+                padding: 15px 8px;
+                min-width: 850px;
+            }
+
+            .game-key-header
+            {
+                font-size: 14px;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                color: #F2F3AE;
+                border-bottom: 2px solid #69140E;
+            }
+
+            .game-key-row
+            {
+                font-size: 14px;
+                color: #e9e9e9;
+                border-bottom: 2px solid #3b3b3b;
+                transition: background-color 0.2s ease;
+            }
+
+            .game-key-row:last-child
+            {
+                border-bottom: none;
+            }
+
+            .game-key-row:hover
+            {
+                background-color: #3b3b3b;
+            }
+
+            .game-key-value
+            {
+                font-family: monospace;
+                overflow-wrap: anywhere;
+            }
+
+            .game-key-status
+            {
+                font-weight: 500;
+            }
+
+            .game-key-status.available
+            {
+                color: #4ade80;
+            }
+
+            .game-key-status.sold
+            {
+                color: #f87171;
+            }
+
+            .empty-message
+            {
+                color: #aaaaaa;
+                padding: 15px 8px;
+            }
+
+            .logout-button a {
+                text-decoration: none;
+                color:#F2F3AE;
+            }
         </style>
     </head>
+    <script>
+            const backgrounds = ['bg-1-controller-symbols.svg', 'bg-2-edge-stripes.svg', 'bg-3-sunburst.svg', 'bg-4-corner-arches.svg', 'bg-5-pixel-matrix.svg'];
+
+            const pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+            document.documentElement.style.backgroundImage = "url(../public/images/" + pick + ")";
+        </script>
     <body>
         <div class="admin-container">
             <div class="admin-navigation-bar">
@@ -416,35 +515,57 @@
                     <h1 class="navigation-title">Cartridge Kings</h1>
                     <h2 class="sub-title">Admin control panel</h2>
                 </div>
-                <button class="dashboard-button">Dashboard</button>
-                <button class="keys-button">Keys</button>
+                <button class="dashboard-button"
+                    onclick="document.querySelector('.dashboard-container')
+                        .scrollTo({top: 0, behaviour: 'smooth'})">
+                    Dashboard    
+                </button>
+
+                <button class="keys-button"
+                    onclick="document.getElementById('game-keys')
+                        .scrollIntoView({behaviour: 'smooth'})">
+                    Keys    
+                </button>
             </div>
             <div class="dashboard-container">
                 <div class="push-over">
                     <div class="dashboard-header">
                         <h1 class="dashboard-title">Dashboard</h1>
-                        <button class="logout-button">Log out</button>
+                        <button class="logout-button"><a href="index.php?controller=Auth&cmd=logout">Log Out</a></button>
                     </div>
                     <hr class="border-bar">
                     <div class="total-data">
                         <div class="total-revenue">
                             <span class="revenue-title">Revenue today</span>
-                            <span class="money">#</span>
+                            <span class="money">
+                                $<?php echo number_format($revenueToday, 2); ?>
+                            </span>
                         </div>
+                        
                         <div class="total-orders">
                             <span class="order-title">Orders today</span>
-                            <span class="orders">#</span>
+                            <span class="orders">
+                                <?php echo $ordersToday; ?>
+                            </span>
                         </div>
+
                         <div class="total-keys">
                             <span class="keys-title">Keys in stock</span>
-                            <span class="keys">#</span>
+                            <span class="keys">
+                                <?php echo $keysInStock; ?>
+                            </span>
                         </div>
                         <div class="total-customers">
                             <span class="customer-title">New customers</span>
-                            <span class="customers">#</span>
+                            <span class="customers">
+                                <?php echo $newCustomers; ?>
+                            </span>
                         </div>
                     </div>
+
                     <div class="general-information-container">
+                        
+                    
                         <div class="recent-orders">
                             <h2 class="recent-orders-title">Recent Orders</h2>
                             <div class="orders-grid">
@@ -454,52 +575,117 @@
                                     <span>Total</span>
                                     <span>Status</span>
                                 </div>
-                                <div class="order-row">
-                                    <span class="order-id">#0001</span>
-                                    <span class="order-game">Cyber Punk</span>
-                                    <span class="order-total">$59.99</span>
-                                    <span class="order-status paid">Paid</span>
-                                </div>
-                                <div class="order-row">
-                                    <span class="order-id">#0002</span>
-                                    <span class="order-game">Retro Racer</span>
-                                    <span class="order-total">$29.99</span>
-                                    <span class="order-status pending">Pending</span>
-                                </div>
-                                <div class="order-row">
-                                    <span class="order-id">#0003</span>
-                                    <span class="order-game">Pixel Dungeon</span>
-                                    <span class="order-total">$19.99</span>
-                                    <span class="order-status refunded">Refunded</span>
-                                </div>
-                                <div class="order-row">
-                                    <span class="order-id">#0004</span>
-                                    <span class="order-game">Minecraft</span>
-                                    <span class="order-total">$39.99</span>
-                                    <span class="order-status paid">Paid</span>
-                                </div>
+                                
+                                <?php foreach ($recentOrders as $order) { ?>
+
+                                    <div class="order-row">
+                                        <span class="order-id">
+                                            #<?php echo $order["order_id"]; ?>
+                                        </span>
+
+                                        <span class="order-game">
+                                            <?php echo htmlspecialchars($order["game_name"]); ?>
+                                        </span>
+
+                                        <span class="order-total">
+                                            $<?php echo number_format($order["total"], 2); ?>
+                                        </span>
+
+                                        <span class="order-status <?php echo htmlspecialchars($order["status"]); ?>">
+                                            <?php echo htmlspecialchars(ucfirst($order["status"])); ?>
+                                        </span>
+                                    </div>
+
+                                <?php } ?>
+
+                                <?php if (empty($recentOrders)) { ?>
+                                    <p class="empty-message">No Recent Orders.</p>
+                                <?php } ?>
                             </div>
                         </div>
+
+
                         <div class="low-key-indicatior">
                             <h2 class="low-key-title">Low on keys</h2>
+                            
                             <div class="low-key-grid">
                                 <div class="low-key-header">
                                     <span>Game</span>
                                     <span>Stock</span>
                                 </div>
-                                <div class="low-key-row">
-                                    <span class="low-key-game">Cyber Punk</span>
-                                    <span class="low-key-status low">5 left</span>
-                                </div>
-                                <div class="low-key-row">
-                                    <span class="low-key-game">Retro Racer</span>
-                                    <span class="low-key-status low">2 left</span>
-                                </div>
-                                <div class="low-key-row">
-                                    <span class="low-key-game">Pixel Dungeon</span>
-                                    <span class="low-key-status out">0 left</span>
-                                </div>
+
+                                <?php foreach ($lowStockGames as $game) { ?>
+
+                                    <div class="low-key-row">
+                                        <span class="low-key-game">
+                                            <?php echo htmlspecialchars($game["game_name"]); ?>
+                                        </span>
+
+                                        <span class="low-key-status <?php echo $game["available_keys"] === 0 ? "out" : "low"; ?>">
+                                            <?php echo $game["available_keys"]; ?> left
+                                        </span>
+                                    </div>
+
+                                <?php } ?>
+
+                                <?php if (empty($lowStockGames)) { ?>
+                                    <p class="empty-message">No games are low on keys.</p>
+                                <?php } ?>
                             </div>
+                        </div>
+
+                    </div>
+
+                    <div class="game-key-container" id="game-keys">
+                        <h2 class="game-key-title">Game Key Inventory</h2>
+
+                        <div class="game-key-grid">
+                            <div class="game-key-header">
+                                <span>ID</span>
+                                <span>Game</span>
+                                <span>Game Key</span>
+                                <span>Status</span>
+                                <span>Sold To</span>
+                                <span>Date Added</span>
+                            </div>
+
+                            <?php foreach ($allGameKeys as $key) { ?>
+
+                                <div class="game-key-row">
+                                    <span>
+                                        #<?php echo $key["key_id"]; ?>
+                                    </span>
+
+                                    <span>
+                                        <?php echo htmlspecialchars($key["game_name"]); ?>
+                                    </span>
+
+                                    <span class="game-key-value">
+                                        <?php echo htmlspecialchars($key["key_value"]); ?>
+                                    </span>
+
+                                    <span class="game-key-status <?php echo htmlspecialchars($key["status"]); ?>">
+                                        <?php echo htmlspecialchars(ucfirst($key["status"])); ?>
+                                    </span>
+
+                                    <span>
+                                        <?php echo $key["sold_to_user_id"] === null
+                                            ? "-"
+                                            : "#" . (int)$key["sold_to_user_id"]; ?>
+                                    </span>
+
+                                    <span>
+                                        <?php echo $key["created_at"]
+                                            ? date("M j, Y", strtotime($key["created_at"]))
+                                            : "-"; ?>
+                                    </span>
+                                </div>
+                            
+                                <?php } ?>
+
+                                <?php if (empty($allGameKeys)) { ?>
+                                    <p class="empty-message">No game keys found.</p>
+                                <?php } ?>
                         </div>
                     </div>
                 </div>

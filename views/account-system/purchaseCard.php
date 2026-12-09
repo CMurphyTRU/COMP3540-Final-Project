@@ -1,23 +1,16 @@
 <div class="purchase-card">
-    <img src="<?php echo htmlspecialchars($purchase['image']); ?>"
-         alt="Game Cover">
-
-    <div class="purchase-info">
-        <h2><?php echo htmlspecialchars($purchase['title']); ?></h2>
-        <p>Purchased: <?php echo htmlspecialchars($purchase['date']); ?></p>
-        <p>Price: $<?php echo number_format($purchase['price'], 2); ?></p>
+    <div class="gameInfo">
+        <?php if (!empty($purchase['image'])) { ?>
+            <img src="../..<?php echo htmlspecialchars($purchase['image']); ?>" alt="Game Cover">
+        <?php } ?>
+        
+        <div class="purchase-info">
+            <h2><?php echo htmlspecialchars($purchase['title']); ?></h2>
+            <p>Digital Key Owned</p>
+        </div>
     </div>
-
+    
     <div class="viewCodeButton">
-        <button id="viewCodeBtn">View Code</button>
+        <a href="index.php?controller=User&cmd=Key&game_id=<?php echo (int)$purchase['game_id']; ?>">View Code</a>
     </div>
-
-    <script>
-        let btn = document.getElementById("viewCodeBtn");
-
-        btn.addEventListener("click", () => {
-            window.location.href = '../../views/product-system/key.php';
-        }
-    )
-    </script>
 </div>

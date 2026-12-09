@@ -2,22 +2,67 @@
 <html>
     <head>
         <title>Game Page</title>
+        <?php require_once __DIR__ . '/../miscellaneous/navigation-bar.php'; ?>
         <style>
             html
             {
                 /*https://www.w3schools.com/cssref/pr_background-attachment.php*/
                 /*background-attachment: scroll|fixed|local|initial|inherit;*/
-                background: #3C1518 center / cover no-repeat fixed;
+                
+                background-color: rgb(90, 21, 24);
+                scrollbar-width: none;
+            }
+
+            .scroll-arrow 
+            {
+                position: fixed;
+                right: 25px;
+                z-index: 1000;
+                width: 45px;
+                height: 45px;
+                border: 2px solid #D58936;
+                border-radius: 50%;
+                background: #3C1518;
+                color: #F2F3AE;
+                font-size: 25px;
+                cursor: pointer;
+                display: none;
+            }
+
+            #scroll-up 
+            {
+                top: 170px;
+            }
+
+            #scroll-down 
+            {
+                bottom: 20px;
+            }
+
+            html, body 
+            {
+                min-height: 100%;
+                margin: 0;
+            }
+
+            body 
+            {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
             }
 
             .page-container
             {
                 max-width: 1200px;
-                margin: 40px auto;
+                margin: 170px auto 40px auto;
                 display: flex;
                 flex-direction: column;
                 gap: 20px;
                 padding: 0 20px;
+                flex: 1;
+                width: 100%;
+                box-sizing: border-box;
             }
 
             .banner
@@ -79,6 +124,7 @@
                 display: flex;
                 flex-direction: row;
                 gap: 20px;
+                align-items: stretch;
             }
 
             .information
@@ -145,17 +191,13 @@
                 flex: 1;
             }
 
-            .payment
+            .payment 
             {
                 background-color: #2a2a2a;
                 border-radius: 15px;
                 padding: 20px;
                 display: flex;
                 flex-direction: column;
-            }
-
-            .empty
-            {
                 flex: 1;
             }
 
@@ -182,16 +224,25 @@
                 font-family: Georgia, serif;
             }
 
-            .add-to-cart-button:hover
+            .add-to-cart-button:not(:disabled):hover
             {
                 transform: translateY(-2px);
                 box-shadow: 0 10px 1px #A44200;
             }
 
-            .add-to-cart-button:active
+            .add-to-cart-button:not(:disabled):active
             {
                 transform: translateY(6px);
                 box-shadow: 0 2px 1px #A44200;
+            }
+
+            .add-to-cart-button:disabled
+            {
+                background: #777777;
+                color: #dddddd;
+                box-shadow: 0 8px 1px #555555;
+                cursor: not-allowed;
+                opacity: 0.8;
             }
 
             .platform-title, .release-title, .delivery-title
@@ -218,55 +269,180 @@
                 box-shadow: 0 10px 24px rgba(0, 0, 0, 0.63);
             }
         </style>
+        
         <script>
-            const backgrounds = ['bg-6-cartridges.svg', 'bg-7-retro-sunset.svg', 'bg-8-racetrack.svg', 'bg-9-rolling-waves.svg', 'bg-10-crowns.svg'];
+            const backgrounds = ['bg-1-controller-symbols.svg', 'bg-2-edge-stripes.svg', 'bg-3-sunburst.svg', 'bg-4-corner-arches.svg', 'bg-5-pixel-matrix.svg'];
 
             const pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
-            document.documentElement.style.backgroundImage = "url(/images/" + pick + ")";
+            document.documentElement.style.backgroundImage = "url(../public/images/" + pick + ")";
         </script>
     </head>
     <body>
         <div class="page-container">
             <div class="banner">
-                <img src="https://pbs.twimg.com/profile_banners/821102114/1792665983" alt="banner-image">
+                <img src="../..<?php
+                        if (!empty($gameData['image_path'])) {
+                            echo htmlspecialchars($gameData['image_path']);
+                        } else {
+                            echo '../../public/images/placeholder.jpg'; } ?>" alt="Game Banner">
                 <div class="banner-text">
-                    <span class="category-tag">RPG</span>
-                    <h1 class="game-name">Name of game</h1>
+                    <span class="category-tag"><?php echo htmlspecialchars($gameData['genre'] ?? ''); ?></span>
+                    <h1 class="game-name"><?php echo htmlspecialchars($gameData['game_name']); ?></h1>
                 </div>
             </div>
             <div class="info-pay-container">
                 <div class="information">
                     <h2>About this game</h2>
-                    <span class="game-description">bla bla bla incert text here etc...</span>
+                    <span class="game-description">
+                        <?php
+                            if (!empty($gameData['full_description'])) {
+                                echo nl2br(htmlspecialchars($gameData['full_description'])); //https://www.w3schools.com/php/func_string_nl2br.asp
+                            } else {
+                                echo htmlspecialchars($gameData['short_description'] ?? ''); }?>
+                    </span>
                     <hr class="border-bar">
                     <h2>Screenshots</h2>
                     <div class="screenshot-container">
-                        <!-- screenshot injection code below -->
-                        <div class="screenshot">
-                            <img src="" alt="screenshot">
-                        </div>
-                        <div class="screenshot">
-                            <img src="" alt="screenshot">
-                        </div>
-                        <div class="screenshot">
-                            <img src="" alt="screenshot">
-                        </div>
-                        <div class="screenshot">
-                            <img src="" alt="screenshot">
-                        </div>
+                        <?php if (!empty($gameScreenshots)) { ?>
+                            <?php foreach ($gameScreenshots as $screenshot) { ?>
+                                <div class="screenshot">
+                                    <img src="../..<?php echo htmlspecialchars($screenshot['image_path']); ?>" alt="Game Screenshot">
+                                </div>
+                            <?php } ?>
+                        <?php } else { ?>
+                            <p class="game-description">No screenshots available.</p>
+                        <?php } ?>
                     </div>
                 </div>
                 <div class="payment-container">
                     <div class="payment">
-                        <h1 class="price">$0.00</h1>
-                        <button class="add-to-cart-button">Add to Cart</button>
-                        <div><span class="platform-title">Platform </span><span class="platform">filler</span></div>
-                        <div><span class="release-title">Released </span><span class="release">year</span></div>
-                        <div><span class="delivery-title">Delivery </span><span class="delivery">key method</span></div>  
+                        <h1 class="price">
+                            <?php
+                                if ($gameData['price'] !== null) {
+                                    echo "$" . number_format($gameData['price'], 2);
+                                } else {
+                                    echo "Price unavailable"; }?>
+                        </h1>
+                        <?php if ($gameData['price'] !== null) { ?>
+                            <?php if ((int)$gameData['available_keys'] > 0) { ?>
+                                <form action="index.php?controller=Product&cmd=AddToCart" method="POST">
+                                    <input type="hidden" name="game_id" value="<?php echo (int)$gameData['game_id']; ?>">
+                                    <button type="submit" class="add-to-cart-button">Add to Cart</button>
+                                </form>
+                            <?php } else { ?>
+                                <button type="button" class="add-to-cart-button" disabled>NO MORE KEYS</button>
+                            <?php } ?>
+                        <?php } else { ?>
+                            <button type="button" class="add-to-cart-button" disabled>Unavailable</button>
+                        <?php } ?>
+                        <?php if (!empty($cartError)) { ?>
+                            <p class="game-description"><?php echo htmlspecialchars($cartError); ?></p>
+                        <?php } ?>
+                        <div>
+                            <span class="platform-title">Platform</span>
+                            <span class="platform"><?php echo htmlspecialchars($gameData['platform'] ?? 'Not specified'); ?></span>
+                        </div>
+                        <div>
+                            <span class="release-title">Released</span>
+                            <span class="release"><?php echo htmlspecialchars($gameData['release_date'] ?? 'Not specified'); ?></span>
+                        </div>
+                        <div>
+                            <span class="delivery-title">Delivery</span>
+                            <span class="delivery"><?php echo htmlspecialchars($gameData['delivery'] ?? 'Not specified'); ?></span>
+                        </div>
                     </div>
-                    <div class="empty"></div>
                 </div>
             </div>
         </div>
+        <?php require_once __DIR__ . '/../miscellaneous/footer.php'; ?>
+        <button id="scroll-up" class="scroll-arrow">↑</button>
+        <button id="scroll-down" class="scroll-arrow">↓</button>
+
+        <script>
+            var scrollContainer = document.querySelector(".scroll-container");
+
+            if (!scrollContainer)
+            {
+                scrollContainer = document.querySelector(".confirmation-section");
+            }
+
+            var upButton = document.getElementById("scroll-up");
+            var downButton = document.getElementById("scroll-down");
+
+            function updateScrollButtons()
+            {
+                var scrollPosition;
+                var containerHeight;
+                var visibleHeight;
+
+                if (scrollContainer)
+                {
+                    scrollPosition = scrollContainer.scrollTop;
+                    containerHeight = scrollContainer.scrollHeight;
+                    visibleHeight = scrollContainer.clientHeight;
+                }
+                else
+                {
+                    scrollPosition = window.scrollY;
+                    containerHeight = document.documentElement.scrollHeight;
+                    visibleHeight = window.innerHeight;
+                }
+
+                if (scrollPosition > 0)
+                {
+                    upButton.style.display = "block";
+                }
+                else
+                {
+                    upButton.style.display = "none";
+                }
+
+                if (scrollPosition + visibleHeight < containerHeight - 5)
+                {
+                    downButton.style.display = "block";
+                }
+                else
+                {
+                    downButton.style.display = "none";
+                }
+            }
+
+            if (scrollContainer)
+            {
+                scrollContainer.addEventListener("scroll", updateScrollButtons);
+            }
+            else
+            {
+                window.addEventListener("scroll", updateScrollButtons);
+            }
+
+            window.addEventListener("resize", updateScrollButtons);
+
+            upButton.addEventListener("click", function()
+            {
+                if (scrollContainer)
+                {
+                    scrollContainer.scrollTo(0, 0);
+                }
+                else
+                {
+                    window.scrollTo(0, 0);
+                }
+            });
+
+            downButton.addEventListener("click", function()
+            {
+                if (scrollContainer)
+                {
+                    scrollContainer.scrollTo(0, scrollContainer.scrollHeight);
+                }
+                else
+                {
+                    window.scrollTo(0, document.documentElement.scrollHeight);
+                }
+            });
+
+            updateScrollButtons();
+        </script>
     </body>
 </html>

@@ -21,93 +21,24 @@ Anouther important part of this project was the session handleing and cookies, s
 
 Then theres passwords, passwords was anouther important part of this project we stored passwords using hash functions and referenced them using password_verify() method, we choose Argon2id instead of the default bycrypt because its a stronger hashing function and prevents GPU brut force attacks if the database was ever exposed. We prevented SQL injection attacks by prepairing database queries, and also prevented html injection by calling data from the database and using htmlspecialchars() when using php to display html data in a view.
 
-# Mention PHP, MySQL, XAMPP, VS Code, GitHub, and any other tools actually used.
-
-# Explain how you designed the database tables and relationships, then connected them to your PHP models.
-
-# Explain how you tested login, registration, sessions, cookies, database queries, forms, and other functionality.
-
-# Explain how sections were assigned, how code was integrated, and how GitHub was used to track changes.
-
-# How did we use merge the project, did we create branches did we just push to main every time?
-
 Most styles where hosted individually by each view instead of importing a stylesheet, this was done for organizational purposes, and also personal perferences. Javascript was handled the same way.
 
 Throughout this project some AI usage was used, during the creation of the frontend the tringle navigation button shape was created using AI, the background images where generated using AI, some of the code was refactored using AI, almost all methods where created without the use of ai, some small bug fixes solved using AI. Any code produced by AI was studied and understood for learning purposes so that we can reproduce or atleast explain the functionality. For further information on AI usage please inquire each team member for their personal usage.
 
-**Database Structure details:**
-Every table has a Unique ID, recorded data and time, and a created by column.
-
-# explain each table could just a point form list explaining each column etc...
-
-**Structure of the Webpages:**
-- Entrance to the website is through index.php witch is a controller that directs the user to a login view
-- on most pages you will see the (navigation-bar) and the (footer)
-- the user can SignUp, Login, or Continue as Guest. If the user logins in they need a valid login checked against our database, if the user signs up they need to enter some valid account details
-**if the user continues as guest they have the ability to** 
-- login
-- sign up
-- forgot password (forgot password)
-- browse games (gallery), 
-- view details of games (gane-info), 
-- read policies (privacy-policy), 
-- read terms and conditions (terms), 
-- or read about us (about-us).
-**if the user logs in, they can do the same actions as a guest account, but they have access to**
-- checkout a game; 
-- they can add games to there shopping cart (shopping-cart), 
-- they can proceed with there purchase and enter payment information (payment), 
-- they can see conformation of the payment after they paid for a game (order),
-- they can view their keys they purchased (key),
-- they can view their account (account),
-- they can edit their profile (editprofile),
-- and they can view their purchase history (purchase-history).
-**if the user logged in using a admin account**
-- they can access the admin pannel (admin-control-panel) by using the footer.
-
-**Tools and languages used in this application:**
-Languages:
-- HTML
-- CSS
-- JavaScript
-- PHP
-- SQL
-Tools:
-- XAMPP
-- Apache
-- MySQL 
-- phpMyAdmin
-- VS Code
-- Claude code for images
-- Copilot/Qwen for code cleanup
-
-**To deploy the application the following steps need to be executed in order:**
-1. download the file and place within XAMPP htdocs under the file name "COMP3540-Final-Project" if images in the project do not load your file name is incorrect.
-2. Open XAMPP Control Panel.
-3. Start Apache.
-4. Start MySQL.
-5. Open a browser.
-6. type in the url: localhost/phpmyadmin
-7. click on the tab import, local the project file and you will find under database two sql files import schema.sql first then game_store_sample_data.sql
-8. go back to your url bar and type: localhost/COMP3540-Final-Project/public/index.php
-9. You should see a login page pop. That means its working.
-
-**Development Tools**
-We developed our site using PHP, MySQL, HTML, CSS, and Javascript. XAMPP was used to host the website locally and give us an Apache web server to use for previews and the database. We used phpMyAdmin to create, manage, and inspect the database. Visual Studio code was used to write and maintain our code. We used github for version control and collaboration between group members
-
-**Database Design and Integration**
+__Database Design and Integration__
 we designed our database to handle the bulk of the main functions of the website. This includes user accounts, game listings, shopping carts, payment information, game keys, and orders. Primary and foreign keys were used to establish relationships between tables. We used mysqli to connect the database to our PHP models. To minimize sql injection risks, we used prepared statements.
 
-**Testing**
+__Testing__
 testing was performed manually throughout the development process. We tested user registration, login, sessions, cookies, form submissions, database queries, shopping cart functionality, payment processing, etc. by manually performing each action. When we identified issues, we modified the code and tested the functionality again.
 
-**Division of Work and Collaboration**
+__Division of Work and Collaboration__
 Our project was completed by two group members with the workloaded roughly evenly divided. Both members developed their assigned sections invididually before integrating them into the larger project. We used Github to track individual contributions and share code between members
 
-**Branching and Code Integration**
+__Branching and Code Integration__
 Each group member worked on individual Git branches to develop their chosen sections without interfering with other group members work. After a group member completed a section they merged their branch into the main branch. When merge conflicts were encountered, the conflicts were fixed and merge was put through.
 
-**Database Structure**
+**Database Structure details:**
+Every table has a Unique ID, recorded data and time, and a created by column.
 
 The game_store database consists of 12 tables that store and manage the information required for Cartridge Kings. The tables are connected through primary and foreign keys to maintain data integrity and establish relationships between users, games, purchases, and payment information.
 
@@ -322,3 +253,58 @@ A unique constraint on user_id and game_id prevents customers from adding duplic
 **Database Relationships and Integrity**
 
 Foreign key constraints are used throughout the database to maintain relationships between records and prevent invalid references. Depending on the relationship, cascading deletion, restricted deletion, or setting foreign keys to NULL is used to maintain referential integrity. The created_at and created_by columns also provide basic record tracking by identifying when records were created and which users were responsible for creating them.
+
+# explain each table could just a point form list explaining each column etc...
+
+**Structure of the Webpages:**
+- Entrance to the website is through index.php witch is a controller that directs the user to a login view
+- on most pages you will see the (navigation-bar) and the (footer)
+- the user can SignUp, Login, or Continue as Guest. If the user logins in they need a valid login checked against our database, if the user signs up they need to enter some valid account details
+**if the user continues as guest they have the ability to** 
+- login
+- sign up
+- forgot password (forgot password)
+- browse games (gallery), 
+- view details of games (gane-info), 
+- read policies (privacy-policy), 
+- read terms and conditions (terms), 
+- or read about us (about-us).
+**if the user logs in, they can do the same actions as a guest account, but they have access to**
+- checkout a game; 
+- they can add games to there shopping cart (shopping-cart), 
+- they can proceed with there purchase and enter payment information (payment), 
+- they can see conformation of the payment after they paid for a game (order),
+- they can view their keys they purchased (key),
+- they can view their account (account),
+- they can edit their profile (editprofile),
+- and they can view their purchase history (purchase-history).
+**if the user logged in using a admin account**
+- they can access the admin pannel (admin-control-panel) by using the footer.
+
+**Development Tools**
+We developed our site using PHP, MySQL, HTML, CSS, and Javascript. XAMPP was used to host the website locally and give us an Apache web server to use for previews and the database. We used phpMyAdmin to create, manage, and inspect the database. Visual Studio code was used to write and maintain our code. We used github for version control and collaboration between group members. Below is a point form list outlining all tools and languages.
+Languages:
+- HTML
+- CSS
+- JavaScript
+- PHP
+- SQL
+Tools:
+- XAMPP
+- Apache
+- MySQL 
+- phpMyAdmin
+- VS Code
+- Claude code for images
+- Copilot/Qwen for code cleanup
+
+**To deploy the application the following steps need to be executed in order:**
+1. download the file and place within XAMPP htdocs under the file name "COMP3540-Final-Project" if images in the project do not load your file name is incorrect.
+2. Open XAMPP Control Panel.
+3. Start Apache.
+4. Start MySQL.
+5. Open a browser.
+6. type in the url: localhost/phpmyadmin
+7. click on the tab import, local the project file and you will find under database two sql files import schema.sql first then game_store_sample_data.sql
+8. go back to your url bar and type: localhost/COMP3540-Final-Project/public/index.php
+9. You should see a login page pop. That means its working.

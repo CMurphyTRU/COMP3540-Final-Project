@@ -9,7 +9,7 @@
 
     $user_id = (int)$_SESSION["user_id"];
 
-    $admin_ids = [1];
+    
 
     if (!in_array($user_id, $admin_ids, true))
     {

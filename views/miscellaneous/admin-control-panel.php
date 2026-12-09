@@ -495,8 +495,19 @@
                 color: #aaaaaa;
                 padding: 15px 8px;
             }
+
+            .logout-button a {
+                text-decoration: none;
+                color:#F2F3AE;
+            }
         </style>
     </head>
+    <script>
+            const backgrounds = ['bg-1-controller-symbols.svg', 'bg-2-edge-stripes.svg', 'bg-3-sunburst.svg', 'bg-4-corner-arches.svg', 'bg-5-pixel-matrix.svg'];
+
+            const pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+            document.documentElement.style.backgroundImage = "url(../public/images/" + pick + ")";
+        </script>
     <body>
         <div class="admin-container">
             <div class="admin-navigation-bar">
@@ -520,7 +531,7 @@
                 <div class="push-over">
                     <div class="dashboard-header">
                         <h1 class="dashboard-title">Dashboard</h1>
-                        <button class="logout-button">Log out</button>
+                        <button class="logout-button"><a href="index.php?controller=Auth&cmd=logout">Log Out</a></button>
                     </div>
                     <hr class="border-bar">
                     <div class="total-data">

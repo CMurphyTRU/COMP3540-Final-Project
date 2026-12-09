@@ -1,5 +1,6 @@
 <footer class="site-footer">
     <div class="footer-content">
+        
 
         <h2>CARTRIDGE KINGS</h2>
 
@@ -14,7 +15,9 @@
 
             <a href="index.php?controller=Information&cmd=TermsAndConditions">Terms & Conditions</a>
 
-            <a href="index.php?controller=Admin">Control Panel</a>
+            <?php if (isset($_SESSION["user_id"]) && in_array((int)$_SESSION["user_id"], $admin_ids, true)): ?>
+                <a href="index.php?controller=Admin">Control Panel</a>
+            <?php endif; ?>
         </div>
 
         <hr>

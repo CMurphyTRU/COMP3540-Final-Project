@@ -104,6 +104,7 @@ CREATE TABLE payment_information
     user_id INT UNSIGNED NOT NULL,
     payment_provider VARCHAR(50) NOT NULL,
     card_type VARCHAR(40),
+    cardholder_name VARCHAR(150),
     card_last_four VARCHAR(4),
     expiry_month INT UNSIGNED,
     expiry_year INT UNSIGNED,

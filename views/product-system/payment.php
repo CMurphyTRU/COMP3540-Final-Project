@@ -18,6 +18,13 @@
 
     $taxes = $gst + $pst;
     $total = $subtotal + $taxes;
+
+    $savedCardLastFour = "";
+
+    if (isset($savedPayment["card_last_four"]) && is_string($savedPayment["card_last_four"]) && preg_match('/^[0-9]{4}$/', $savedPayment["card_last_four"]))
+    {
+        $savedCardLastFour = $savedPayment["card_last_four"];
+    }
 ?>
 
 <!DOCTYPE html>
@@ -518,11 +525,12 @@
                         <h1 class="title">Card Details</h1>
                         <p class="demo-warning">Demo checkout only. Do not enter real card information.</p>
                         <label class="input-label" for="cardNumber">Card Number</label>
-                        <input class="detail-input" id="cardNumber" type="text" placeholder="1234 5678 9012 3456" autocomplete="off" inputmode="numeric" maxlength="23" pattern="[0-9 ]{13,23}" required>
+                        <input class="detail-input" id="cardNumber" type="text" placeholder="1234 5678 9012 3456" autocomplete="off" inputmode="numeric" maxlength="23" pattern="[0-9 ]{13,23}" value="<?= $savedCardLastFour !== '' ? str_repeat('*', 12) . htmlspecialchars($savedCardLastFour, ENT_QUOTES, 'UTF-8') : '' ?>" <?= $savedCardLastFour !== '' ? 'readonly' : '' ?> required>
+                        <input id="cardLastFour" type="hidden" name="card_last_four" disabled>
                         <div class="detail-row">
                             <div>
                                 <label class="input-label" for="expiryDate">Expiration Date</label>
-                                <input class="detail-input" id="expiryDate" type="text" placeholder="MM/YY" maxlength="7" pattern="(0[1-9]|1[0-2])/([0-9]{2}|[0-9]{4})" autocomplete="off" required>
+                                <input class="detail-input" id="expiryDate" name="expiry_date" type="text" placeholder="MM/YY" maxlength="7" pattern="(0[1-9]|1[0-2])/([0-9]{2}|[0-9]{4})" autocomplete="off" value="<?= !empty($savedPayment['expiry_month']) && !empty($savedPayment['expiry_year']) ? htmlspecialchars(sprintf('%02d/%02d', $savedPayment['expiry_month'], $savedPayment['expiry_year'] % 100), ENT_QUOTES, 'UTF-8') : '' ?>" required>
                             </div>
                             <div>
                                 <label class="input-label" for="cvc">CVC</label>
@@ -530,12 +538,12 @@
                             </div>
                         </div>
                         <label class="input-label" for="cardholderName">Name on Card</label>
-                        <input class="detail-input" id="cardholderName" type="text" placeholder="John Doe" autocomplete="off" required>
+                        <input class="detail-input" id="cardholderName" name="cardholder_name" type="text" placeholder="John Doe" maxlength="150" autocomplete="cc-name" value="<?= !empty($savedPayment['cardholder_name']) ? htmlspecialchars($savedPayment['cardholder_name'], ENT_QUOTES, 'UTF-8') : '' ?>" required>
                         <label class="input-label">
                             <input type="checkbox"
                                 name="save_payment"
                                 value="1">
-                            Save payment method for future purchases
+                            Save payment information
                         </label>
                         
                         
@@ -582,6 +590,21 @@
                 </form>
             </div>
         </div>
+        <script>
+            const savePaymentCheckbox = document.querySelector('input[name="save_payment"]');
+            const cardLastFourInput = document.getElementById("cardLastFour");
+            const cardNumberInput = document.getElementById("cardNumber");
+
+            savePaymentCheckbox.addEventListener("change", function () {
+                cardLastFourInput.disabled = !savePaymentCheckbox.checked;
+            });
+
+            document.querySelector(".payment-form").addEventListener("submit", function () {
+                if (savePaymentCheckbox.checked) {
+                    cardLastFourInput.value = cardNumberInput.value.replace(/\D/g, "").slice(-4);
+                }
+            });
+        </script>
     </body>
     <?php require_once __DIR__ . '/../miscellaneous/footer.php'; ?>
 </html>

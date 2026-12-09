@@ -50,7 +50,9 @@
             $checkoutError = $_SESSION["checkout_error"] ?? "";
 
             unset($_SESSION["checkout_error"]);
-
+            
+            $savedPayment = getSavedPaymentInformation($conn, $_SESSION["user_id"]);
+            
             include "../views/product-system/payment.php";
             break;
         
@@ -91,9 +93,15 @@
                 {
                     try
                     {
-                        savePaymentInformation($conn, $user_id);
+                        savePaymentInformation(
+                            $conn,
+                            $user_id,
+                            $_POST["card_last_four"] ?? "",
+                            $_POST["expiry_date"] ?? "",
+                            $_POST["cardholder_name"] ?? ""
+                        );
                     }
-                    catch (mysqli_sql_exception $e)
+                    catch (mysqli_sql_exception | InvalidArgumentException $e)
                     {
                         error_log($e->getMessage());
 
@@ -109,6 +117,8 @@
             }
 
             $orderData = $_SESSION["latest_order"] ?? null;
+            $paymentWarning = $_SESSION["payment_warning"] ?? "";
+            unset($_SESSION["payment_warning"]);
 
             if (empty($orderData) || $orderData["user_id"] != $user_id)
             {

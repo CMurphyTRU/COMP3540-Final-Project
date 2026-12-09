@@ -230,6 +230,14 @@
                 margin: 0 0 18px 0;
             }
 
+            .payment-warning
+            {
+                color: #D58936;
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 14px;
+                margin: 0 0 18px 0;
+            }
+
             .order-number
             {
                 color: #D58936;
@@ -400,6 +408,12 @@
                 white-space: nowrap;
             }
         </style>
+        <script>
+            const backgrounds = ['bg-1-controller-symbols.svg', 'bg-2-edge-stripes.svg', 'bg-3-sunburst.svg', 'bg-4-corner-arches.svg', 'bg-5-pixel-matrix.svg'];
+
+            const pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+            document.documentElement.style.backgroundImage = "url(../public/images/" + pick + ")";
+        </script>
     </head>
     <body>
         <div class="container">
@@ -426,6 +440,9 @@
                     <img class="confirmation-icon" src="/COMP3540-Final-Project/public/images/check-circle.svg" alt="Order Confirmed">
                     <h1 class="confirmation-title">Thank You for Your Purchase!</h1>
                     <p class="confirmation-text">Your demo order has been completed successfully. <br>Your game keys are now available in your account.</p>
+                    <?php if (!empty($paymentWarning)) { ?>
+                        <p class="payment-warning"><?php echo htmlspecialchars($paymentWarning, ENT_QUOTES, 'UTF-8'); ?></p>
+                    <?php } ?>
                     <div class="order-number">
                         Order #<?php echo htmlspecialchars($orderNumber); ?>
                     </div>

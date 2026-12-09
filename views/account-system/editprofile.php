@@ -159,10 +159,6 @@
                 </div>
 
                 <button type="submit" class="profile-save-button">Change Password</button>
-
-                <a class="forgot-password-link" href="index.php?controller=Auth&cmd=ForgotPassword">
-                    Forgot your current password? 
-                </a>
             </form>
         </div>
     </div>

@@ -22,7 +22,8 @@
             setcookie("remember_me", "", time() - 3600, "/");
         }
     }
-
+    
+    $admin_ids = [1];
     $controller = $_REQUEST["controller"] ?? "Auth";
 
     switch ($controller)

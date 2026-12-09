@@ -196,6 +196,12 @@
         
 
       </style>
+      <script>
+            const backgrounds = ['bg-1-controller-symbols.svg', 'bg-2-edge-stripes.svg', 'bg-3-sunburst.svg', 'bg-4-corner-arches.svg', 'bg-5-pixel-matrix.svg'];
+
+            const pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+            document.documentElement.style.backgroundImage = "url(../public/images/" + pick + ")";
+        </script>
       
       <div class="scroll-container">
         <div class="glasscard">

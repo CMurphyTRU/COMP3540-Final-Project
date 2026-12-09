@@ -299,3 +299,18 @@
 
         return $result;
     }
+
+    function getSavedPaymentInformation($conn, $user_id)
+    {
+        $sql = "SELECT payment_id, payment_provider, card_type, cardholder_name, card_last_four, expiry_month, expiry_year FROM payment_information WHERE user_id = ? ORDER BY payment_id DESC LIMIT 1";
+
+        $stmt = mysqli_prepare($conn, $sql);
+
+        mysqli_stmt_bind_param($stmt, "i", $user_id);
+
+        mysqli_stmt_execute($stmt);
+
+        $result = mysqli_stmt_get_result($stmt);
+
+        return mysqli_fetch_assoc($result);
+    }

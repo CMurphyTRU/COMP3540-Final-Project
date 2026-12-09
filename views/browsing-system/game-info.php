@@ -8,7 +8,8 @@
             {
                 /*https://www.w3schools.com/cssref/pr_background-attachment.php*/
                 /*background-attachment: scroll|fixed|local|initial|inherit;*/
-                background: #3C1518 center / cover no-repeat fixed;
+                
+                background-color: rgb(90, 21, 24);
                 scrollbar-width: none;
             }
 
@@ -268,10 +269,12 @@
                 box-shadow: 0 10px 24px rgba(0, 0, 0, 0.63);
             }
         </style>
+        
         <script>
-            const backgrounds = ['bg-6-cartridges.svg', 'bg-7-retro-sunset.svg', 'bg-8-racetrack.svg', 'bg-9-rolling-waves.svg', 'bg-10-crowns.svg'];
+            const backgrounds = ['bg-1-controller-symbols.svg', 'bg-2-edge-stripes.svg', 'bg-3-sunburst.svg', 'bg-4-corner-arches.svg', 'bg-5-pixel-matrix.svg'];
+
             const pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
-            document.documentElement.style.backgroundImage = "url(/images/" + pick + ")";
+            document.documentElement.style.backgroundImage = "url(../public/images/" + pick + ")";
         </script>
     </head>
     <body>

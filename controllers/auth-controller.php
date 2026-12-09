@@ -49,8 +49,8 @@
                 $error = "Please enter your username!";
             else if (strpos($username, "@") !== false)
                 $error = "Names cannot have @";
-            else if (strpos($email, "@") === false)
-                $error = "Please enter a valid email address";
+            else if (!filter_var($email, FILTER_VALIDATE_EMAIL))
+                $error = "enter a valid email address";
             else if (strlen($password) < 8)
                 $error = "Password needs 8+ characters";
             else if (emailExists($conn, $email))
